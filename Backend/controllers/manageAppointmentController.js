@@ -171,9 +171,13 @@ async function loadOtherBookings(appointment, date, preparer) {
 
   if (error) throw error;
 
-  return (data ?? []).filter(
-    (booking) => String(booking.id) !== String(appointment.id)
-  );
+  // getAvailabilityService returns raw Mongo docs (with _id, not id), so match
+  // on either shape — otherwise the current appointment never gets excluded and
+  // its own slot is wrongly treated as taken.
+  return (data ?? []).filter((booking) => {
+    const bookingId = booking.id ?? String(booking._id ?? "");
+    return bookingId !== String(appointment.id);
+  });
 }
 
 export async function getManagedAppointment(req, res) {
