@@ -37,7 +37,10 @@ function FullContact() {
       <section className="section full-contact-page" id="contact-details">
         <div className="container">
           <div className="full-contact-heading">
-            <p className="eyebrow">Contact DPS</p>
+            <p className="eyebrow">
+              <FaEnvelope className="full-contact-heading-icon" aria-hidden="true" />
+              Contact DPS
+            </p>
             <h1>We’re Here to Help</h1>
             <p>
               Have a Question About Tax Preparation, Documents, Business
@@ -122,13 +125,13 @@ function FullContact() {
               <h2><FaSun className="full-contact-icon" aria-hidden="true" /> Tax Season Hours</h2>
               <p>
                 <FaClock className="full-contact-icon" aria-hidden="true" />
-                <span>Monday - Friday: 9:00 AM - 5:00 PM</span>
+                <span>Monday - Friday: 9:00 AM - 9:00 PM</span>
                 <span className="full-contact-sep"> · </span>
                 <span className="full-contact-note full-contact-note--gold">Extended Evening Hours</span>
               </p>
               <p>
                 <FaCalendarAlt className="full-contact-icon" aria-hidden="true" />
-                <span>Saturday: 9:00 AM - 6:00 PM</span>
+                <span>Saturday: 10:00 AM - 7:00 PM</span>
                 <span className="full-contact-sep"> · </span>
                 <span className="full-contact-note full-contact-note--gold">Weekend Appointments Available</span>
               </p>

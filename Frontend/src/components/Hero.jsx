@@ -7,6 +7,7 @@ import {
   FaCalendarCheck,
   FaPhoneAlt,
   FaArrowCircleRight,
+  FaStar,
 } from "react-icons/fa";
 const heroPhotos = [
   { src: "/trusted-com1.jpg", alt: "Client support" },
@@ -42,6 +43,7 @@ function Hero() {
       <div className="container hero-layout">
         <div className="hero-content">
           <Link to="/about" className="tag">
+            <FaStar aria-hidden="true" />
             19+ Years Serving Maplewood, NJ
           </Link>
           <h1>DPS Professional Tax Services & Realty Management</h1>

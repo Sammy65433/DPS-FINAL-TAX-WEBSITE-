@@ -38,6 +38,9 @@ Full-stack web application for DPS Professional Tax Services and DPS Realty. Pro
 - DPS branding (teal/purple/gold), responsive layouts, show-password auth controls
 - Enlarged footer logo with a gold ring and shadow, larger Libre Baskerville DPS brand name, and an italic gold-tinted tagline
 - Footer cards with gold/purple separator bars beneath Contact, Tax Season Hours, Off-Season Hours, and Service Area
+- Contacts page reuses the footer brand treatment: larger gold-ringed logo, Libre Baskerville serif brand and tagline, lavender icons, and gold-to-purple separator bars under the heading and each information card
+- The hero's “19+ Years Serving Maplewood, NJ” badge uses the same serif/gold/purple styling with a star icon
+- Contact page tax-season hours now match the published schedule (Mon–Fri 9 AM–9 PM, Sat 10 AM–7 PM)
 
 ### Booking
 - Tax and real-estate appointments with service selection and client details

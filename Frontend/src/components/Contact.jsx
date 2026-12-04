@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight, FaEnvelope } from "react-icons/fa";
 import DpsTicker from "./DpsTicker";
 
 const contactPhotos = [
@@ -97,7 +97,10 @@ function Contact() {
       <section className="section contact-section" id="contact">
       <div className="container">
         <div className="contact-heading">
-          <p className="eyebrow">Contact Us</p>
+          <p className="eyebrow">
+            <FaEnvelope className="contact-heading-icon" aria-hidden="true" />
+            Contact Us
+          </p>
           <h2>We’re Here to Help</h2>
         </div>
 
