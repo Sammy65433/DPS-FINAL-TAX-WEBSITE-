@@ -369,3 +369,76 @@
 .full-contact-note--teal {
   color: #5ce0cf;
 }
+
+/* Translation-style branding: opaque panels, serif gold intro, lavender icons */
+.full-contact-page .full-contact-heading {
+  max-width: 980px;
+  padding: 2.5rem 2rem;
+  border-color: rgba(245, 211, 108, 0.45);
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+}
+
+.full-contact-page .full-contact-heading > p:last-child {
+  max-width: 760px;
+  color: #f5e7c0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.8;
+  text-shadow: 0 2px 8px rgba(8, 32, 38, 0.3);
+}
+
+.full-contact-page .full-contact-brand-box {
+  border-color: rgba(245, 211, 108, 0.45);
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+}
+
+.full-contact-page .full-contact-intro,
+.full-contact-page .full-contact-note {
+  border-color: rgba(245, 211, 108, 0.4);
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+}
+
+.full-contact-page .full-contact-details,
+.full-contact-page .full-contact-hours {
+  border-color: rgba(245, 211, 108, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(11, 56, 60, 0.94),
+    rgba(43, 24, 76, 0.94)
+  );
+}
+
+.full-contact-page .full-contact-details h2,
+.full-contact-page .full-contact-hours h2 {
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.full-contact-page .full-contact-details a {
+  color: #f7eaff;
+}
+
+.full-contact-page .full-contact-photo {
+  border-color: rgba(245, 211, 108, 0.35);
+}
+
+.full-contact-page .full-contact-cta-btn {
+  border: 1px solid rgba(245, 211, 108, 0.6);
+}

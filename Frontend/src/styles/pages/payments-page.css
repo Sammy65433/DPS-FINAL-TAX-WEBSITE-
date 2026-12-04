@@ -386,3 +386,168 @@
   filter: brightness(1.08);
   transform: translateY(-1px);
 }
+
+/* Translation-style branding: opaque panels, serif gold headings, lavender icons */
+.pricing-page .pricing-hero-card {
+  max-width: 980px;
+  padding: 2.5rem 2rem;
+  border-color: rgba(245, 211, 108, 0.45);
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+}
+
+.pricing-page .pricing-hero-card .eyebrow {
+  display: inline-block;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 10px rgba(8, 32, 38, 0.3);
+}
+
+.pricing-page .pricing-hero-card h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-shadow: 0 3px 16px rgba(8, 32, 38, 0.35);
+}
+
+.pricing-page .pricing-hero-card h1::after {
+  content: "";
+  display: block;
+  width: min(280px, 70%);
+  height: 3px;
+  margin: 0.85rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #f5d36c 0%,
+    rgba(245, 211, 108, 0.72) 38%,
+    rgba(110, 66, 168, 0.72) 75%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+}
+
+.pricing-page .pricing-hero-card > p:last-child {
+  max-width: 760px;
+  color: #f5e7c0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.8;
+  text-shadow: 0 2px 8px rgba(8, 32, 38, 0.3);
+}
+
+.pricing-page .pricing-group-heading {
+  flex-wrap: wrap;
+  color: #e7c7ff;
+}
+
+.pricing-page .pricing-group-heading::after {
+  content: "";
+  flex-basis: 100%;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #f5d36c 0%,
+    rgba(245, 211, 108, 0.72) 38%,
+    rgba(110, 66, 168, 0.48) 75%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+}
+
+.pricing-page .pricing-group-heading svg {
+  color: #e7c7ff;
+  filter: drop-shadow(0 1px 3px rgba(8, 32, 38, 0.3));
+}
+
+.pricing-page .pricing-group-heading h2 {
+  color: #fff;
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.pricing-page .pricing-card {
+  border-color: rgba(245, 211, 108, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(11, 56, 60, 0.94),
+    rgba(43, 24, 76, 0.94)
+  );
+}
+
+.pricing-page .pricing-card h3 {
+  color: #fff;
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.pricing-page .pricing-card .pricing-detail {
+  color: #edf7f5;
+}
+
+.pricing-page .pricing-card .pricing-amount {
+  border-color: rgba(245, 211, 108, 0.55);
+  background: linear-gradient(
+    120deg,
+    rgba(245, 211, 108, 0.16),
+    rgba(110, 66, 168, 0.26)
+  );
+  color: #f5e7c0;
+}
+
+.pricing-page .pricing-cta,
+.pricing-page .pricing-payment-card,
+.pricing-page .pricing-contact {
+  border-color: rgba(245, 211, 108, 0.4);
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+}
+
+.pricing-page .pricing-cta h2,
+.pricing-page .pricing-payment-card h2 {
+  text-shadow: 0 2px 10px rgba(8, 32, 38, 0.3);
+}
+
+.pricing-page .pricing-payment-heading {
+  flex-wrap: wrap;
+}
+
+.pricing-page .pricing-payment-heading svg {
+  color: #e7c7ff;
+  filter: drop-shadow(0 1px 3px rgba(8, 32, 38, 0.3));
+}
+
+.pricing-page .pricing-payment-list a,
+.pricing-page .pricing-contact a {
+  color: #f7eaff;
+}
+
+.pricing-page .pricing-contact a svg {
+  color: #e7c7ff;
+}
+
+.pricing-page .pricing-book-btn {
+  border: 1px solid rgba(245, 211, 108, 0.6);
+  background: linear-gradient(135deg, #6e42a8, #4c287f);
+}
+
+.pricing-page .pricing-button-outline {
+  border-color: rgba(231, 199, 255, 0.6);
+  color: #f7eaff;
+}
