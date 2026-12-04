@@ -527,11 +527,15 @@ function Booking() {
         );
       }
 
+      const emailWarning = data.confirmationEmailSent === false;
       setStatus({
-        message: selectedService.realty
-          ? "Thank you. Your real estate appointment request has been sent to DPS Realty."
-          : "Thank you. Your appointment request has been sent.",
+        message: emailWarning
+          ? "Your appointment is booked, but the confirmation email could not be sent. Call (973) 327-2340 and we’ll resend it."
+          : selectedService.realty
+            ? "Thank you. Your real estate appointment request has been sent to DPS Realty."
+            : "Thank you. Your appointment request has been sent.",
         type: "success",
+        emailWarning,
       });
       setFormData({ ...EMPTY_FORM });
       setAvailability(null);
@@ -1058,7 +1062,9 @@ function Booking() {
               <strong>{status.message}</strong>
               {status.type === "success" && (
                 <span className="booking-success-sub">
-                  We'll confirm your appointment shortly. Check your email for details.
+                  {status.emailWarning
+                    ? "Your appointment is safely saved in our system."
+                    : "We'll confirm your appointment shortly. Check your email for details."}
                 </span>
               )}
             </div>

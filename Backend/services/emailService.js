@@ -190,8 +190,10 @@ export async function sendTaxAppointmentRequestEmail(appointment, manageToken) {
         });
 
         console.log("Tax email result:", emailResult);
+        return emailResult;
     } catch (emailError) {
         console.error("Error sending tax confirmation email:", emailError);
+        return { data: null, error: { message: emailError.message } };
     }
 }
 
@@ -236,8 +238,10 @@ export async function sendRealtyAppointmentRequestEmail(appointment) {
         });
 
         console.log("Realty email result:", emailResult);
+        return emailResult;
     } catch (emailError) {
         console.error("Error sending realty confirmation email:", emailError);
+        return { data: null, error: { message: emailError.message } };
     }
 }
 

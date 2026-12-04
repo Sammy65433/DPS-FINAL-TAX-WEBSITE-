@@ -155,14 +155,27 @@ export async function createRealtyAppointment(req, res) {
         }
 
         // A saved booking must still succeed if the email provider is down.
+        let confirmationEmailSent = false;
         try {
-            await sendRealtyAppointmentRequestEmail(newRealtyAppointment);
-            await sendRealtyOfficeNotificationEmail(newRealtyAppointment);
+            const emailResult = await sendRealtyAppointmentRequestEmail(newRealtyAppointment);
+            confirmationEmailSent = Boolean(emailResult?.data?.id);
+            if (!confirmationEmailSent) {
+                console.error("Realty confirmation email was not accepted:", emailResult?.error || "No delivery ID returned");
+            }
         } catch (emailError) {
             console.error("Realty booking email failed:", emailError);
         }
 
-        return res.status(201).json(newRealtyAppointment);
+        try {
+            await sendRealtyOfficeNotificationEmail(newRealtyAppointment);
+        } catch (emailError) {
+            console.error("Realty office notification email failed:", emailError);
+        }
+
+        return res.status(201).json({
+            ...newRealtyAppointment,
+            confirmationEmailSent,
+        });
     } catch (error) {
         console.error("Error creating realty appointment:", error);
         return res.status(500).json({ message: "Error creating realty appointment." });

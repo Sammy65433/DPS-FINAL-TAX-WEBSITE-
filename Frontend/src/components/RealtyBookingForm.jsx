@@ -119,7 +119,9 @@ function RealtyBookingForm() {
 
       if (response.ok) {
         setStatus({
-          message: "Thank you. Your real estate request has been sent.",
+          message: data.confirmationEmailSent === false
+            ? "Your real estate request is booked, but the confirmation email could not be sent. Call (973) 327-2340 and we’ll resend it."
+            : "Thank you. Your real estate request has been sent. Check your email for confirmation details.",
           type: "success",
         });
 

@@ -31,7 +31,10 @@ Full-stack web application for DPS Professional Tax Services and DPS Realty. Pro
 - Pricing page with service-specific booking buttons
 - Contact page, FAQ, Moments, How It Works, Purpose, Taxpayer Resources
 - Google Translate widget and dynamic ticker
-- DPS chatbot widget
+- Updated DPS Assistant with current business information, suggested questions, conversation context, concise bullets/steps, safe website links, and mobile-friendly formatting
+- Instant answers for hours, booking, realty, documents, pricing, contact details, and missing confirmation emails; Groq handles other questions and a useful DPS fallback remains available if Groq is unavailable
+- Qwen is tried first because it is enabled for the current Groq project; GPT-OSS models remain fallbacks. A real Qwen response was verified, and the widget formats its bullets, numbered steps, bold text, and links correctly
+- Customer privacy guidance in chat: no SSNs, passwords, banking details, or documents
 - DPS branding (teal/purple/gold), responsive layouts, show-password auth controls
 - Footer cards with gold/purple separator bars beneath Contact, Tax Season Hours, Off-Season Hours, and Service Area
 
@@ -69,6 +72,8 @@ Full-stack web application for DPS Professional Tax Services and DPS Realty. Pro
 - Update emails include the new date and time
 - Cancellation emails are sent for realty cancellations
 - A saved booking still succeeds if email delivery fails
+- Booking API responses include `confirmationEmailSent`; the customer sees a clear “booked, but email could not be sent” message instead of a silent email failure
+- Customer and office email calls are handled separately so one failure does not prevent the other
 - If `RESEND_API_KEY` is absent, the API starts without crashing and email sending is skipped; production uses the real Resend client when configured
 
 ## CRM Connection
@@ -102,7 +107,7 @@ cd Backend
 npm test
 ```
 
-Covers published office hours, exact-start conflicts, EST/EDT future-time handling, and MongoDB 7 versus legacy update-result normalization.
+Covers published office hours, exact-start conflicts, EST/EDT future-time handling, MongoDB 7 versus legacy update-result normalization, Assistant business guidance, missing-email help, valid booking/document links, input validation, and fallback behavior when Groq is unavailable. **12 tests pass.**
 
 ### Real DPS + real CRM + real MongoDB integration test
 

@@ -202,14 +202,27 @@ export async function createAppointment(req, res) {
       return res.status(500).json({ message: "Appointment was not returned." });
     }
 
+    let confirmationEmailSent = false;
     try {
-      await sendTaxAppointmentRequestEmail(newAppointment, manageToken);
-      await sendTaxOfficeNotificationEmail(newAppointment);
+      const emailResult = await sendTaxAppointmentRequestEmail(newAppointment, manageToken);
+      confirmationEmailSent = Boolean(emailResult?.data?.id);
+      if (!confirmationEmailSent) {
+        console.error("Tax confirmation email was not accepted:", emailResult?.error || "No delivery ID returned");
+      }
     } catch (emailError) {
       console.error("Appointment email error:", emailError);
     }
 
-    return res.status(201).json(safeAppointment(newAppointment));
+    try {
+      await sendTaxOfficeNotificationEmail(newAppointment);
+    } catch (emailError) {
+      console.error("Office notification email error:", emailError);
+    }
+
+    return res.status(201).json({
+      ...safeAppointment(newAppointment),
+      confirmationEmailSent,
+    });
   } catch (error) {
     console.error("Error creating appointment:", error);
     return res.status(500).json({ message: "Error creating appointment." });
