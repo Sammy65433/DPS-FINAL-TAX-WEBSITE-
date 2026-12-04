@@ -151,12 +151,12 @@ function Translation() {
         </div>
       </section>
 
-      <div className="translation-cta" style={{ textAlign: "center", padding: "2rem 1rem", background: "linear-gradient(135deg, #0f5c54, #3b1f6e)", borderRadius: "16px", margin: "1.5rem 0" }}>
-        <h2 style={{ color: "#fff", marginBottom: "0.75rem" }}>Ready to Get Started?</h2>
-        <p style={{ color: "#edf7f5", marginBottom: "1rem" }}>
+      <div className="translation-cta">
+        <h2>Ready to Get Started?</h2>
+        <p>
           Review pricing, book a translation appointment, or contact our team.
         </p>
-        <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
+        <div className="translation-cta-actions">
           <Link to="/pricing" className="pricing-button pricing-button-outline">
             View Pricing
           </Link>
