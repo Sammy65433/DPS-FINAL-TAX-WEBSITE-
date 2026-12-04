@@ -36,6 +36,7 @@ Full-stack web application for DPS Professional Tax Services and DPS Realty. Pro
 - Qwen is tried first because it is enabled for the current Groq project; GPT-OSS models remain fallbacks. A real Qwen response was verified, and the widget formats its bullets, numbered steps, bold text, and links correctly
 - Customer privacy guidance in chat: no SSNs, passwords, banking details, or documents
 - DPS branding (teal/purple/gold), responsive layouts, show-password auth controls
+- Enlarged footer logo with a gold ring and shadow, larger Libre Baskerville DPS brand name, and an italic gold-tinted tagline
 - Footer cards with gold/purple separator bars beneath Contact, Tax Season Hours, Off-Season Hours, and Service Area
 
 ### Booking
