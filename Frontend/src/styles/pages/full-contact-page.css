@@ -442,3 +442,68 @@
 .full-contact-page .full-contact-cta-btn {
   border: 1px solid rgba(245, 211, 108, 0.6);
 }
+
+/* Glowing mini map inside the Office Information card */
+.full-contact-mini-map {
+  margin-top: 1rem;
+}
+
+.full-contact-mini-map-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+  color: #f5d36c;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 0.8rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(245, 211, 108, 0.45);
+}
+
+.full-contact-mini-map-title svg {
+  color: #e7c7ff;
+  filter: drop-shadow(0 0 6px rgba(231, 199, 255, 0.75));
+}
+
+.full-contact-mini-map-frame {
+  overflow: hidden;
+  border: 1px solid rgba(245, 211, 108, 0.8);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 2px rgba(110, 66, 168, 0.45),
+    0 0 18px rgba(245, 211, 108, 0.45),
+    0 0 34px rgba(110, 66, 168, 0.5);
+}
+
+.full-contact-mini-map-frame iframe {
+  display: block;
+  filter: saturate(1.15) brightness(1.03);
+}
+
+.full-contact-mini-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  color: #f7eaff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.full-contact-mini-map-link svg {
+  color: #e7c7ff;
+}
+
+.full-contact-mini-map-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.full-contact-mini-map-link:focus-visible {
+  outline: 3px solid #f5d36c;
+  outline-offset: 3px;
+}

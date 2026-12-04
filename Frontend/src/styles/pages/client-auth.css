@@ -294,3 +294,105 @@
   font-size: 1.4rem;
   border: 1px solid #dbe7f5;
 }
+
+/* Translation-style branding for client login, signup, and portal cards */
+.client-auth-page .client-auth-card {
+  border: 1px solid rgba(245, 211, 108, 0.45);
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+  color: #edf7f5;
+  box-shadow: 0 18px 40px rgba(24, 12, 48, 0.3);
+}
+
+.client-auth-page .client-auth-eyebrow {
+  color: #f5e7c0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 10px rgba(8, 32, 38, 0.3);
+}
+
+.client-auth-page .client-auth-card h1 {
+  color: #fff;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: 0 3px 16px rgba(8, 32, 38, 0.35);
+}
+
+.client-auth-page .client-auth-card h1::after {
+  content: "";
+  display: block;
+  width: min(240px, 80%);
+  height: 3px;
+  margin-top: 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #f5d36c 0%,
+    rgba(245, 211, 108, 0.72) 38%,
+    rgba(110, 66, 168, 0.72) 75%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+}
+
+.client-auth-page .client-auth-card h2,
+.client-auth-page .client-documents h2 {
+  color: #fff;
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-weight: 800;
+}
+
+.client-auth-page .client-auth-card label {
+  color: #fff;
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-weight: 700;
+}
+
+.client-auth-page .client-auth-card a {
+  color: #f7eaff;
+}
+
+.client-auth-page .client-portal-actions a {
+  border: 1px solid rgba(245, 211, 108, 0.6);
+  background: linear-gradient(135deg, #6e42a8, #4c287f);
+  color: #fff;
+}
+
+.client-auth-page .client-auth-card button {
+  border: 1px solid rgba(245, 211, 108, 0.6);
+  background: linear-gradient(135deg, #6e42a8, #4c287f);
+}
+
+.client-auth-page .client-auth-icon {
+  border-color: rgba(231, 199, 255, 0.5);
+  background: rgba(231, 199, 255, 0.15);
+  color: #e7c7ff;
+}
+
+.client-auth-page .client-auth-error {
+  color: #fecaca;
+}
+
+.client-auth-page .client-auth-status {
+  color: #bbf7d0;
+}
+
+.client-auth-page .client-show-password,
+.client-auth-page .client-auth-fallback,
+.client-auth-page .client-documents,
+.client-auth-page .client-portal-birthday {
+  color: #edf7f5;
+}
+
+.client-auth-page .client-documents-forms-hint a,
+.client-auth-page .client-auth-fallback a {
+  color: #f7eaff;
+}

@@ -13,6 +13,7 @@ import {
   FaBriefcase,
   FaCalendarAlt,
   FaGlobe,
+  FaExternalLinkAlt,
 } from "react-icons/fa";
 import Contact from "./Contact";
 
@@ -119,6 +120,33 @@ function FullContact() {
                 <FaEnvelope className="full-contact-icon" aria-hidden="true" />
                 <a href="mailto:dpstax1@gmail.com">DpsTax1@gmail.com</a>
               </p>
+
+              <div className="full-contact-mini-map">
+                <p className="full-contact-mini-map-title">
+                  <FaMapMarkerAlt aria-hidden="true" />
+                  <span>Find Us in Maplewood</span>
+                </p>
+                <div className="full-contact-mini-map-frame">
+                  <iframe
+                    src="https://www.google.com/maps?q=1811+Springfield+Ave+Maplewood+NJ+07040&output=embed"
+                    width="100%"
+                    height="180"
+                    style={{ border: 0 }}
+                    loading="lazy"
+                    allowFullScreen
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="Small map to the DPS office in Maplewood"
+                  />
+                </div>
+                <a
+                  className="full-contact-mini-map-link"
+                  href="https://www.google.com/maps/search/?api=1&query=1811+Springfield+Ave%2C+Maplewood%2C+NJ+07040"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open in Google Maps <FaExternalLinkAlt aria-hidden="true" />
+                </a>
+              </div>
             </div>
 
             <div className="full-contact-hours" id="hours">
