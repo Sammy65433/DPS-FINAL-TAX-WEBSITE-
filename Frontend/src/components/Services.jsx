@@ -15,7 +15,7 @@ import {
 const services = [
   {
     title: "Tax Preparation",
-    description: "Tax Filing Support For Individuals, Families, & Businesses.",
+    description: "Tax Filing Support For Individuals, Families & Businesses.",
     image: "/tax-prep2.jpg",
     alt: "Tax preparation documents",
     icon: FaFileInvoiceDollar,

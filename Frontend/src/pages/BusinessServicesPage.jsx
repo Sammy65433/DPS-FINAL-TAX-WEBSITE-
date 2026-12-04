@@ -54,7 +54,7 @@ function BusinessServicesPage() {
             <p className="eyebrow">Business Services</p>
             <h1>Support for Small Businesses</h1>
             <p>
-              Running a business comes with a lot of moving parts. DPS
+              Running a Business comes with a lot of moving parts. DPS
               Professional Tax Services helps owners prepare for tax
               conversations, organize important records, and understand the
               next steps for the services they need.
@@ -98,8 +98,8 @@ function BusinessServicesPage() {
                 <h2>Let’s Talk About Your Business</h2>
               </div>
               <p>
-                Tell us what you’re working on, and our team can help you
-                identify a practical next step.
+                Tell Us what you’re working on, and Our Team Can Help you
+                Identify a Practical Next Step.
               </p>
             </div>
 
