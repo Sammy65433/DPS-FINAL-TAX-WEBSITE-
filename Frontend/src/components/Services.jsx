@@ -15,7 +15,7 @@ import {
 const services = [
   {
     title: "Tax Preparation",
-    description: "Tax filing support for individuals, families, and businesses.",
+    description: "Tax Filing Support For Individuals, Families, & Businesses.",
     image: "/tax-prep2.jpg",
     alt: "Tax preparation documents",
     icon: FaFileInvoiceDollar,
@@ -23,7 +23,7 @@ const services = [
   },
   {
     title: "Notary Public",
-    description: "Notarization for important personal and business documents.",
+    description: "Notarization for Important Personal & Business Documents.",
     image: "/notaary4.jpg",
     alt: "Notary public service",
     icon: FaStamp,
@@ -31,7 +31,7 @@ const services = [
   },
   {
     title: "Translation",
-    description: "Multilingual document support for important paperwork.",
+    description: "Multilingual Document Support For Important Paperwork.",
     image: "/transla1.jpg",
     alt: "Translation service",
     icon: FaLanguage,
@@ -39,23 +39,23 @@ const services = [
   },
   {
     title: "Form Preparation Support",
-    description: "Help organizing forms using information you provide.",
+    description: "Help Organizing Forms Using Information you Provide.",
     image: "/transla2.jpg",
-    alt: "Document preparation support",
+    alt: "Document Preparation Support",
     icon: FaPassport,
     to: "/immigration",
   },
   {
     title: "Copy & Fax",
-    description: "Convenient in-office copying and faxing.",
+    description: "Convenient In-Office Copying and Faxing.",
     image: "/copy2.jpg",
-    alt: "Copy and fax services",
+    alt: "Copy and Fax Services",
     icon: FaCopy,
     to: "/copy-fax",
   },
   {
     title: "Other Services",
-    description: "Ask DPS about additional services available at our office.",
+    description: "Ask DPS about Additional Services Available At Our Office.",
     image: "/trusted-com1.jpg",
     alt: "Client speaking with a professional",
     icon: FaHandsHelping,
@@ -63,7 +63,7 @@ const services = [
   },
   {
     title: "Business Services",
-    description: "Practical support for small-business records and service needs.",
+    description: "Practical Support For Small-Business Records & Service needs.",
     image: "/pro2.jpg",
     alt: "Business services",
     icon: FaBriefcase,
@@ -71,7 +71,7 @@ const services = [
   },
   {
     title: "Real Estate",
-    description: "Connect with our trusted partner for buying, selling, or renting.",
+    description: "Connect with Our Trusted Partner For Buying, Selling, or Renting.",
     image: "/real-estate.jpg",
     alt: "Real estate service",
     icon: FaHome,
@@ -87,7 +87,7 @@ function Services() {
           <p className="eyebrow">What we do</p>
           <h2>Services</h2>
           <p className="section-text">
-            Practical support for individuals, families, and small businesses.
+            Practical Support for Individuals, Families, & Small Businesses.
           </p>
         </div>
 
@@ -119,7 +119,7 @@ function Services() {
             <h2>
               <FaEnvelope aria-hidden="true" /> Contact Us
             </h2>
-            <p>Not sure which service fits your needs? Reach out to our team.</p>
+            <p>Not Sure Which Service Fits Your Needs? Reach Out to Our Team.</p>
           </div>
           <Link to="/contact" className="services-contact-button">
             Contact DPS <FaArrowRight aria-hidden="true" />
