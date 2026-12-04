@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { ObjectId } from "mongodb";
 import { getDatabase } from "../config/mongo.js";
+import { unwrapMongoResult } from "../utils/mongoResult.js";
 import {
   findManagedAppointmentByTokenService,
   getAvailabilityService,
@@ -130,7 +131,7 @@ function openHours(value) {
 
   if (taxSeason) {
     return {
-      start: 9 * 60,
+      start: date.getDay() === 6 ? 10 * 60 : 9 * 60,
       end: date.getDay() === 6 ? 19 * 60 : 21 * 60,
     };
   }
@@ -294,7 +295,7 @@ export async function rescheduleManagedAppointment(req, res) {
         { returnDocument: "after" }
       );
 
-    const data = updatedAppointment.value;
+    const data = unwrapMongoResult(updatedAppointment);
 
     if (!data) {
       return res.status(409).json({
@@ -336,7 +337,7 @@ export async function cancelManagedAppointment(req, res) {
         { returnDocument: "after" }
       );
 
-    const data = updated.value;
+    const data = unwrapMongoResult(updated);
 
     if (!data) {
       return res.status(409).json({

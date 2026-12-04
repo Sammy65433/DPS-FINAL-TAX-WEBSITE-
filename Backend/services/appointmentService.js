@@ -1,5 +1,6 @@
 import { ObjectId } from "mongodb";
 import { getDatabase } from "../config/mongo.js";
+import { unwrapMongoResult } from "../utils/mongoResult.js";
 
 function toId(value) {
     const id = String(value ?? "");
@@ -51,7 +52,7 @@ export async function findExistingAppointmentSlotService({
         .find({
             appointment_date,
             tax_preparer,
-            status: { $in: ["booked", "confirmed"] },
+            status: { $in: ["booked", "confirmed", "blocked"] },
         })
         .toArray();
 
@@ -102,7 +103,7 @@ export async function confirmAppointmentService(id) {
     );
 
     return {
-        data: updated.value ? [toAppointment(updated.value)] : [],
+        data: unwrapMongoResult(updated) ? [toAppointment(unwrapMongoResult(updated))] : [],
         error: null,
     };
 }
@@ -116,7 +117,7 @@ export async function cancelAppointmentService(id) {
     );
 
     return {
-        data: updated.value ? [toAppointment(updated.value)] : [],
+        data: unwrapMongoResult(updated) ? [toAppointment(unwrapMongoResult(updated))] : [],
         error: null,
     };
 }
@@ -130,7 +131,7 @@ export async function archiveAppointmentService(id) {
     );
 
     return {
-        data: updated.value ? [toAppointment(updated.value)] : [],
+        data: unwrapMongoResult(updated) ? [toAppointment(unwrapMongoResult(updated))] : [],
         error: null,
     };
 }
@@ -162,7 +163,7 @@ export async function findConflictingAppointmentService({
         .find({
             appointment_date,
             tax_preparer,
-            status: { $in: ["booked", "confirmed"] },
+            status: { $in: ["booked", "confirmed", "blocked"] },
             _id: { $ne: toId(id) },
         })
         .toArray();
@@ -179,7 +180,7 @@ export async function updateAppointmentService(id, payload) {
     );
 
     return {
-        data: updated.value ? [toAppointment(updated.value)] : [],
+        data: unwrapMongoResult(updated) ? [toAppointment(unwrapMongoResult(updated))] : [],
         error: null,
     };
 }
@@ -191,7 +192,7 @@ export async function deleteAppointmentService(id) {
     });
 
     return {
-        data: deleted.value ? [toAppointment(deleted.value)] : [],
+        data: unwrapMongoResult(deleted) ? [toAppointment(unwrapMongoResult(deleted))] : [],
         error: null,
     };
 }

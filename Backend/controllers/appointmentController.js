@@ -9,169 +9,29 @@ import {
   findExistingAppointmentSlotService,
   getAppointmentByIdService,
   getAppointmentsService,
-  getAvailabilityService,
   updateAppointmentService,
 } from "../services/appointmentService.js";
+import { getBookingAvailability } from "../services/availabilityService.js";
+import { unwrapMongoResult } from "../utils/mongoResult.js";
 import {
   sendAppointmentCancellationEmail,
   sendAppointmentUpdateEmail,
   sendTaxAppointmentRequestEmail,
   sendTaxOfficeNotificationEmail,
 } from "../services/emailService.js";
-
-const VISIT_FORMATS = new Set(["in_person", "phone", "virtual"]);
-const EASTERN_TIME_ZONE = "America/New_York";
-const PUBLIC_BOOKING_NOTICE_MS = 0;
-
-const easternPartsFormatter = new Intl.DateTimeFormat("en-US", {
-  timeZone: EASTERN_TIME_ZONE,
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hourCycle: "h23",
-});
-
-function validVisitFormat(value) {
-  return value == null || VISIT_FORMATS.has(value);
-}
-
-function toMinutes(time) {
-  if (typeof time !== "string") return null;
-  const match = /^(\d{1,2}):(\d{2}) (AM|PM)$/.exec(time);
-  if (!match) return null;
-
-  const hour = Number(match[1]);
-  const minute = Number(match[2]);
-  if (hour < 1 || hour > 12 || minute > 59) return null;
-
-  return ((hour % 12) + (match[3] === "PM" ? 12 : 0)) * 60 + minute;
-}
-
-function getPublicDuration(value) {
-  const duration = Number(value ?? 30);
-  return [15, 30, 60, 90, 120].includes(duration) ? duration : null;
-}
-
-
-function formatTime(totalMinutes) {
-  const hour24 = Math.floor(totalMinutes / 60);
-  const minute = totalMinutes % 60;
-  return `${hour24 % 12 || 12}:${String(minute).padStart(2, "0")} ${
-    hour24 >= 12 ? "PM" : "AM"
-  }`;
-}
-
-function getTimeRange(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value ?? "")) return null;
-
-  const [year, month, day] = value.split("-").map(Number);
-  const date = new Date(year, month - 1, day);
-
-  if (
-    date.getFullYear() !== year ||
-    date.getMonth() !== month - 1 ||
-    date.getDate() !== day ||
-    date.getDay() === 0
-  ) {
-    return null;
-  }
-
-  const taxSeason = month >= 2 && month <= 4; // Feb-Apr
-
-  if (taxSeason) {
-    // Tax season: Mon-Fri 9 AM-9 PM, Sat 10 AM-7 PM
-    return {
-      opens: 9 * 60,
-      closes: date.getDay() === 6 ? 19 * 60 : 21 * 60,
-    };
-  }
-
-  // Off-season: Mon-Fri 10 AM-6 PM, Sat 10 AM-6 PM (by appointment)
-  return {
-    opens: 10 * 60,
-    closes: date.getDay() === 6 ? 18 * 60 : 18 * 60,
-  };
-}
-
-function easternParts(instant) {
-  return Object.fromEntries(
-    easternPartsFormatter
-      .formatToParts(instant)
-      .filter((part) => part.type !== "literal")
-      .map((part) => [part.type, Number(part.value)])
-  );
-}
-
-function sameEasternLocalTime(parts, year, month, day, hour, minute) {
-  return (
-    parts.year === year &&
-    parts.month === month &&
-    parts.day === day &&
-    parts.hour === hour &&
-    parts.minute === minute
-  );
-}
-
-function easternAppointmentStartMs(date, startMinutes) {
-  if (!getTimeRange(date) || startMinutes === null) return null;
-
-  const [year, month, day] = date.split("-").map(Number);
-  const hour = Math.floor(startMinutes / 60);
-  const minute = startMinutes % 60;
-  const nominalUtc = Date.UTC(year, month - 1, day, hour, minute);
-
-  // Try both possible Eastern offsets and verify the resulting local clock.
-  // This remains correct when DST changes between now and the appointment.
-  for (const offsetHours of [5, 4]) {
-    const instantMs = nominalUtc + offsetHours * 60 * 60 * 1000;
-    const parts = easternParts(new Date(instantMs));
-
-    if (sameEasternLocalTime(parts, year, month, day, hour, minute)) {
-      return instantMs;
-    }
-  }
-
-  return null;
-}
-
-function meetsPublicBookingNotice(date, startMinutes, nowMs = Date.now()) {
-  const appointmentStartMs = easternAppointmentStartMs(date, startMinutes);
-  return (
-    appointmentStartMs !== null &&
-    appointmentStartMs - nowMs >= PUBLIC_BOOKING_NOTICE_MS
-  );
-}
-
-function overlaps(requestedStart, requestedDuration, appointment) {
-  const existingStart = toMinutes(appointment.appointment_time);
-  if (existingStart === null) return true;
-
-  // Only block exact time matches — preparers can hand off overlapping sessions
-  return requestedStart === existingStart;
-}
-
-function availableTimesFor(date, duration, appointments, enforceNotice = false) {
-  const range = getTimeRange(date);
-  if (!range) return [];
-
-  const slots = [];
-  const nowMs = Date.now();
-
-  for (let start = range.opens; start < range.closes; start += 15) {
-    if (enforceNotice && !meetsPublicBookingNotice(date, start, nowMs)) {
-      continue;
-    }
-
-    if (!appointments.some((item) => item && toMinutes(item.appointment_time) === start)) {
-      slots.push(formatTime(start));
-    }
-  }
-
-  return slots;
-}
+import {
+  availableTimesFor,
+  formatTime,
+  getPublicDuration,
+  getTimeRange,
+  meetsPublicBookingNotice,
+  overlaps,
+  REALTY_PREPARER,
+  STAFF_DURATIONS,
+  toMinutes,
+  validVisitFormat,
+  VISIT_FORMATS,
+} from "../utils/bookingRules.js";
 
 function safeAppointment(appointment) {
   const {
@@ -195,7 +55,7 @@ export async function getAvailability(req, res) {
   }
 
   try {
-    const { data, error } = await getAvailabilityService(date, preparer);
+    const { data, error } = await getBookingAvailability(date, preparer);
 
     if (error) {
       console.error("Availability error:", error);
@@ -419,9 +279,9 @@ export async function updateAppointment(req, res) {
       req.body.duration_minutes ?? current.duration_minutes
     );
 
-    if (![10, 15, 30, 60].includes(staffDuration)) {
+    if (![10, 15, 30, 60, 90, 120].includes(staffDuration)) {
       return res.status(400).json({
-        message: "Choose 10, 15, 30, or 60 minutes.",
+        message: "Choose 10, 15, 30, 60, 90, or 120 minutes.",
       });
     }
 
@@ -544,8 +404,6 @@ export async function deleteAppointment(req, res) {
   }
 }
 
-const STAFF_DURATIONS = [10, 15, 30, 60];
-
 export async function getStaffAvailability(req, res) {
   const { date, preparer } = req.query;
   const duration = Number(req.query.duration_minutes);
@@ -558,7 +416,7 @@ export async function getStaffAvailability(req, res) {
   }
 
   try {
-    const { data, error } = await getAvailabilityService(date, preparer);
+    const { data, error } = await getBookingAvailability(date, preparer);
     if (error) throw error;
 
     const availableTimes = [];
@@ -781,7 +639,7 @@ export async function clearAppointmentMessage(req, res) {
             { returnDocument: "after" }
         );
 
-        const updated = result.value;
+        const updated = unwrapMongoResult(result);
         if (!updated) {
             return res.status(500).json({ message: "Could not clear message." });
         }

@@ -236,7 +236,7 @@ function AdminAppointments() {
         try {
             const response = await fetch(
                 `${import.meta.env.VITE_API_URL}/api/realty-appointments/${id}/archive`,
-                { method: "PATCH" }
+                { method: "PATCH", headers: getStaffAuthHeaders() }
             );
 
             const data = await response.json();
@@ -428,6 +428,7 @@ function AdminAppointments() {
                     method: "PATCH",
                     headers: {
                         "Content-Type": "application/json",
+                        ...getStaffAuthHeaders(),
                     },
                     body: JSON.stringify(editRealtyForm),
                 }

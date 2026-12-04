@@ -133,9 +133,10 @@ function getDisplayTimes(dateKeyValue, duration) {
   const month = date.getMonth() + 1;
   const taxSeason = month >= 2 && month <= 4; // Feb-Apr
 
+  // Match the published office hours and the server.
   const opens = taxSeason
     ? (date.getDay() === 6 ? 10 * 60 : 9 * 60)
-    : (date.getDay() === 6 ? 10 * 60 : 10 * 60);
+    : 10 * 60;
 
   const closes = taxSeason
     ? (date.getDay() === 6 ? 19 * 60 : 21 * 60)

@@ -64,7 +64,7 @@ function RealtyAppointmentCard({
             <option value="Selling a Home">Selling a Home</option>
             <option value="Renting">Renting</option>
             <option value="Investment Property">Investment Property</option>
-            <option value="Consultation">Consultation</option>
+            <option value="Real Estate Consultation">Real Estate Consultation</option>
           </select>
 
           <input

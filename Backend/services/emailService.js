@@ -1,6 +1,15 @@
 import { resend } from "../config/resend.js";
 import { env } from "../config/env.js";
 
+async function sendEmail(payload) {
+    if (!resend) {
+        // Never suppress or fake a production email: this only applies when no
+        // API key was configured at all. Booking persistence still proceeds.
+        return { data: null, error: null, skipped: true };
+    }
+    return sendEmail(payload);
+}
+
 export function buildEmailTemplate({
     first_name,
     service,
@@ -43,6 +52,7 @@ export function buildRealtyEmailTemplate({
     first_name,
     service,
     appointment_date,
+    appointment_time,
     appointmentId,
 }) {
     const confirmLink =
@@ -58,6 +68,7 @@ export function buildRealtyEmailTemplate({
       <p>Thank you for contacting DPS Realty.</p>
       <p><strong>Service:</strong> ${service}</p>
       <p><strong>Date:</strong> ${appointment_date || "Not provided"}</p>
+      <p><strong>Time:</strong> ${appointment_time || "Not provided"}</p>
       <p>Please confirm, cancel, or reschedule your request using the buttons below:</p>
       <div style="margin:20px 0;">
         <a href="${confirmLink}" style="display:inline-block;padding:12px 18px;margin-right:10px;background:#2ca79b;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;">
@@ -78,7 +89,7 @@ export function buildRealtyEmailTemplate({
 
 export async function sendAppointmentUpdateEmail(appointment) {
     try {
-        const result = await resend.emails.send({
+        const result = await sendEmail({
             from: "appointments@dpstaxpro.com",
             to: appointment.email,
             subject: "Your DPS Tax Appointment Has Been Updated",
@@ -108,7 +119,7 @@ export async function sendAppointmentUpdateEmail(appointment) {
 
 export async function sendRealtyUpdateEmail(appointment) {
     try {
-        const result = await resend.emails.send({
+        const result = await sendEmail({
             from: "appointments@dpstaxpro.com",
             to: appointment.email,
             subject: "Your DPS Realty Appointment Has Been Updated",
@@ -119,6 +130,7 @@ export async function sendRealtyUpdateEmail(appointment) {
           <p>Your realty appointment has been updated.</p>
           <p><strong>Service:</strong> ${appointment.service}</p>
           <p><strong>New Date:</strong> ${appointment.appointment_date || "Not provided"}</p>
+          <p><strong>New Time:</strong> ${appointment.appointment_time || "Not provided"}</p>
           <p><strong>Phone:</strong> ${appointment.phone}</p>
           <p><strong>Location:</strong> 1811 Springfield Ave, Maplewood, NJ 07040</p>
           <p>If you have any questions, please contact our office.</p>
@@ -133,12 +145,36 @@ export async function sendRealtyUpdateEmail(appointment) {
     }
 }
 
+export async function sendRealtyCancellationEmail(appointment) {
+    try {
+        await sendEmail({
+            from: "appointments@dpstaxpro.com",
+            to: appointment.email,
+            subject: "Your DPS Realty Appointment Has Been Cancelled",
+            html: `
+        <div style="font-family:Arial,sans-serif;line-height:1.6;color:#1a1a1a;">
+          <h2 style="color:#a12626;">Realty Appointment Cancelled</h2>
+          <p>Hello ${appointment.first_name},</p>
+          <p>Your realty appointment has been cancelled.</p>
+          <p><strong>Service:</strong> ${appointment.service}</p>
+          <p><strong>Date:</strong> ${appointment.appointment_date || "Not provided"}</p>
+          <p><strong>Time:</strong> ${appointment.appointment_time || "Not provided"}</p>
+          <p>If you would like a new appointment, please book again or call (973) 327-2340.</p>
+          <p>Thank you,<br />DPS Realty</p>
+        </div>
+      `,
+        });
+    } catch (error) {
+        console.error("Error sending realty cancellation email:", error);
+    }
+}
+
 export async function sendTaxAppointmentRequestEmail(appointment, manageToken) {
     try {
         const manageLink =
             `${env.FRONTEND_URL}/manage-appointment?token=${encodeURIComponent(manageToken)}`;
 
-        const emailResult = await resend.emails.send({
+        const emailResult = await sendEmail({
             from: "appointments@dpstaxpro.com",
             to: appointment.email,
             subject: "Your DPS Tax Appointment Request",
@@ -162,7 +198,7 @@ export async function sendTaxAppointmentRequestEmail(appointment, manageToken) {
 
 export async function sendTaxOfficeNotificationEmail(appointment) {
     try {
-        await resend.emails.send({
+        await sendEmail({
             from: "appointments@dpstaxpro.com",
             to: process.env.OFFICE_NOTIFICATION_EMAIL,
             subject: "New DPS Tax Appointment Booked",
@@ -186,7 +222,7 @@ export async function sendTaxOfficeNotificationEmail(appointment) {
 
 export async function sendRealtyAppointmentRequestEmail(appointment) {
     try {
-        const emailResult = await resend.emails.send({
+        const emailResult = await sendEmail({
             from: "appointments@dpstaxpro.com",
             to: appointment.email,
             subject: "Your DPS Realty Appointment Request",
@@ -194,6 +230,7 @@ export async function sendRealtyAppointmentRequestEmail(appointment) {
                 first_name: appointment.first_name,
                 service: appointment.service,
                 appointment_date: appointment.appointment_date,
+                appointment_time: appointment.appointment_time,
                 appointmentId: appointment.id,
             }),
         });
@@ -206,7 +243,7 @@ export async function sendRealtyAppointmentRequestEmail(appointment) {
 
 export async function sendRealtyOfficeNotificationEmail(appointment) {
     try {
-        await resend.emails.send({
+        await sendEmail({
             from: "appointments@dpstaxpro.com",
             to: "appointments@dpstaxpro.com",
             subject: "New DPS Realty Request",
@@ -217,6 +254,8 @@ export async function sendRealtyOfficeNotificationEmail(appointment) {
         <p><strong>Email:</strong> ${appointment.email}</p>
         <p><strong>Service:</strong> ${appointment.service}</p>
         <p><strong>Date:</strong> ${appointment.appointment_date || "Not provided"}</p>
+        <p><strong>Time:</strong> ${appointment.appointment_time || "Not provided"}</p>
+        <p><strong>Duration:</strong> ${appointment.duration_minutes || 30} minutes</p>
         <p><strong>Message:</strong> ${appointment.message || "None"}</p>
       `,
         });
@@ -230,7 +269,7 @@ export async function sendBulkEmails({ emails, subject, html }) {
 
     for (const email of emails) {
         try {
-            const result = await resend.emails.send({
+            const result = await sendEmail({
                 from: "appointments@dpstaxpro.com",
                 to: email,
                 subject,
@@ -260,7 +299,7 @@ export async function sendCustomerConfirmationEmail({ email, firstName, token })
         `${env.FRONTEND_URL}/client-confirm?token=${encodeURIComponent(token)}`;
 
     try {
-        const result = await resend.emails.send({
+        const result = await sendEmail({
             from: "appointments@dpstaxpro.com",
             to: email,
             subject: "Confirm your DPS client account",
@@ -298,7 +337,7 @@ export async function sendCustomerResetEmail({ email, firstName, token }) {
     `${env.FRONTEND_URL}/client-reset?token=${encodeURIComponent(token)}`;
 
   try {
-    const result = await resend.emails.send({
+    const result = await sendEmail({
       from: "appointments@dpstaxpro.com",
       to: email,
       subject: "Reset your DPS client account password",
@@ -333,7 +372,7 @@ export async function sendCustomerRescheduleEmail(appointment, manageToken) {
   const manageLink =
     `${env.FRONTEND_URL}/manage-appointment?token=${encodeURIComponent(manageToken)}`;
 
-  const result = await resend.emails.send({
+  const result = await sendEmail({
     from: "appointments@dpstaxpro.com",
     to: appointment.email,
     subject: "Your DPS Appointment Was Rescheduled",
@@ -367,7 +406,7 @@ export async function sendAppointmentCancellationEmail(appointment) {
     ? "Your appointment request for this date was declined by our office. Please contact us to find another time."
     : "Your appointment has been cancelled.";
 
-  const result = await resend.emails.send({
+  const result = await sendEmail({
     from: "appointments@dpstaxpro.com",
     to: appointment.email,
     subject,

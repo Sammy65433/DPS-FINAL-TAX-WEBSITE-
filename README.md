@@ -2,7 +2,7 @@
 
 **Live:** https://www.dpstaxpro.com/
 
-Full-stack web application for DPS Professional Tax Services and DPS Realty. Provides a professional public-facing website, tax & real estate booking, client authentication, document portal, and admin appointment management.
+Full-stack web application for DPS Professional Tax Services and DPS Realty. Provides the public website, tax and real-estate booking, client authentication, document portal, appointment management, and a direct staff-facing connection to the DPS CRM.
 
 ## Tech Stack
 
@@ -10,72 +10,139 @@ Full-stack web application for DPS Professional Tax Services and DPS Realty. Pro
 - React (Vite), React Router DOM, React Icons, modular CSS
 
 ### Backend
-- Node.js, Express, MongoDB (Mongoose), JWT, CORS, dotenv, bcryptjs
+- Node.js, Express, native MongoDB driver, JWT, CORS, dotenv, bcryptjs
+- Real MongoDB collections; there is no mock or in-memory production database
 
 ### Services
-- Resend (email), Google Translate widget (en/es/fr/ht), Render hosting
+- Resend (email), Groq (AI chat), Google Translate widget (en/es/fr/ht), Render hosting
+
+## Applications & URLs
+
+- Public website: https://www.dpstaxpro.com
+- DPS booking API: https://dps-final-tax-website.onrender.com
+- CRM frontend: https://www.dps-crm.com
+- CRM backend: https://dps-crm-1.onrender.com
 
 ## Features
 
 ### Public Website
 - Homepage: hero, stats, services, process, testimonials, contact, realty preview
 - Service pages: Tax Prep, Notary, Immigration, Translation, Insurance, Copy & Fax, Business Services, Real Estate
-- Pricing page (per service, with "Book This Service" buttons)
+- Pricing page with service-specific booking buttons
 - Contact page, FAQ, Moments, How It Works, Purpose, Taxpayer Resources
+- Google Translate widget and dynamic ticker
+- DPS chatbot widget
+- DPS branding (teal/purple/gold), responsive layouts, show-password auth controls
+- Footer cards with gold/purple separator bars beneath Contact, Tax Season Hours, Off-Season Hours, and Service Area
 
 ### Booking
-- Tax + real estate appointment booking with service selection
-- Dynamic office hours (tax season Feb–Apr vs. off-season)
-- 15-min slot increments, only exact booked times blocked, slots up to closing
-- Same-day booking allowed
+- Tax and real-estate appointments with service selection and client details
+- Dynamic office hours:
+  - Tax season (February–April): Monday–Friday 9 AM–9 PM; Saturday 10 AM–7 PM
+  - Off-season: Monday–Saturday 10 AM–6 PM
+  - Sunday: no online slot booking; contact the office
+- 15-minute public slots, same-day future-time booking, exact-start-time conflict blocking
+- Published Saturday hours are consistent across the public form, staff availability, and manage-appointment rescheduling
+- Availability is always rechecked by the server at submission; the browser's slot list is never trusted as the final authority
+- Staff-blocked times are included in both displayed availability and final create/update conflict checks
+- Public realty form loads live DPS Realty availability instead of a static time list
+- Realty submissions validate required client fields, service, date, time, duration, meeting format, office hours, and future-time rules
+- Realty availability includes both the separate `realty_appointments` collection and DPS Realty blocks in the tax appointment collection
+- Pending and confirmed realty requests block their slots, preventing duplicate realty submissions
 - Pre-filled booking form from pricing/service pages
-- Google Translate widget on all pages
-- Dynamic ticker above Contact Us
-- Show-password toggles on auth forms
-- DPS chatbot widget (client-facing)
-- Professional DPS-branded styling (teal/purple/gold)
+
+### Manage My Appointment
+- Private manage-link lookup, reschedule, and cancellation
+- Same-slot rescheduling correctly excludes the current appointment from conflicts
+- Compatible with MongoDB driver 7 result shapes (`findOneAndUpdate`/`findOneAndDelete` return the document directly)
+- Legacy `{ value: document }` results remain supported through `Backend/utils/mongoResult.js`
+- Reschedule/cancel email notifications include the appointment details
 
 ### Client Portal
-- Client signup/login/confirm/reset password
+- Client signup/login/confirm/forgot/reset password
 - Document upload (≤5MB, PDF/JPG/PNG) stored in MongoDB
-- Manage My Appointment (reschedule/cancel via email link)
-- DPS-branded styling, Google Translate on manage page
+- Staff document access through protected routes
+- DPS branding and Google Translate on client-facing pages
 
-### Backend (MongoDB)
-- Customer auth (register/login/confirm/forgot/reset)
-- Document routes (customer + staff)
-- Appointment routes (create, availability, block time, manage, by-email lookup)
-- Realty appointment routes
+### Realty Email Notifications
+- Request emails include service, date, and time
+- Update emails include the new date and time
+- Cancellation emails are sent for realty cancellations
+- A saved booking still succeeds if email delivery fails
+- If `RESEND_API_KEY` is absent, the API starts without crashing and email sending is skipped; production uses the real Resend client when configured
+
+## CRM Connection
+
+Bookings are not copied into a mock CRM database. The CRM uses its authenticated staff proxy to call this API with `X-DPS-Staff-Key`:
+
+1. A client submits a tax or realty booking on the DPS website.
+2. This API validates availability and writes the booking to real MongoDB (`appointments` or `realty_appointments`).
+3. The CRM requests `/api/staff/appointments` or `/api/staff/realty-appointments` on its backend.
+4. The CRM backend forwards the request to this API using the shared staff API key.
+5. The booking appears in the CRM calendar with a normalized `id`.
+6. CRM edit/confirm/cancel actions call the matching tax or realty endpoint, and realty bookings can be imported as CRM contacts.
+
+Realty list responses now normalize MongoDB `_id` to `id`, matching tax responses and allowing CRM actions to target the correct record.
+
+### Backend Routes
+- Customer authentication and document routes
+- Public tax availability/create/manage routes
+- Staff tax list/create/update/cancel/archive/delete/block routes
+- Public realty create and email confirm/cancel routes
+- Staff realty list/create/update/confirm/cancel/archive/delete routes
 - AI chat endpoint (Groq)
-- Auto-registration: DPS signup → CRM contact creation (best-effort)
-- Staff API key protection for internal endpoints
+- Best-effort DPS signup → CRM contact registration
 
-### Deployment
-- 2 services on Render (backend + frontend)
-- Environment variables: MONGODB_URI, JWT_SECRET, CRM_BACKEND_URL, CRM_LINK_REDEEM_KEY, GROQ_API_KEY
+## Testing
 
+### Fast rule tests (no database)
 
+```bash
+cd Backend
+npm test
+```
 
+Covers published office hours, exact-start conflicts, EST/EDT future-time handling, and MongoDB 7 versus legacy update-result normalization.
 
+### Real DPS + real CRM + real MongoDB integration test
 
+```bash
+cd Backend
+npm run test:booking:real
+```
 
+This test uses the actual DPS app, actual CRM app and proxies, real MongoDB connections, and a real active CRM staff account. It does **not** use a mock database.
 
+The test:
+- Creates uniquely labeled tax and realty bookings
+- Verifies both are present in MongoDB and visible through the real CRM staff endpoints
+- Verifies duplicate realty submission is rejected
+- Imports a realty booking into a real CRM contact and deletes that test contact
+- Confirms staff-blocked time rejects public booking
+- Exercises manage-link lookup, same-slot reschedule, and cancellation
+- Exercises realty edit, confirm, and cancel through the CRM proxy
+- Deletes the test bookings and verifies no labeled test data remains
 
+Safety behavior:
+- Only records carrying the unique test-run label are eligible for cleanup
+- Email delivery is suppressed during the test so customers and the office do not receive test messages
+- CRM background campaign/birthday/drip schedulers are disabled with `CRM_DISABLE_SCHEDULERS=true`; production schedulers are unchanged
+- A DNS fallback in the test runner works around local macOS/Atlas `getaddrinfo` failures without changing production DNS or database behavior
 
+**Verified:** the complete real integration flow passes, including cleanup.
 
+## Deployment
 
+Two Render services (frontend static site + backend web service).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Important environment variables:
+- `MONGODB_URI`
+- `JWT_SECRET`
+- `DPS_STAFF_API_KEY`
+- `RESEND_API_KEY`
+- `OFFICE_NOTIFICATION_EMAIL`
+- `BASE_URL`
+- `FRONTEND_URL`
+- `GROQ_API_KEY`
+- `CRM_BACKEND_URL`
+- `CRM_LINK_REDEEM_KEY`

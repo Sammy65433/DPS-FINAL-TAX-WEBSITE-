@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FaHome,
   FaUser,
@@ -8,6 +8,19 @@ import {
   FaClock,
   FaCommentDots,
 } from "react-icons/fa";
+
+const REALTY_PREPARER = "DPS Realty";
+
+function easternTodayKey() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
 
 function RealtyBookingForm() {
   const [formData, setFormData] = useState({
@@ -24,17 +37,69 @@ function RealtyBookingForm() {
 
   const [status, setStatus] = useState({ message: "", type: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [availableTimes, setAvailableTimes] = useState([]);
+  const [loadingTimes, setLoadingTimes] = useState(false);
+  const [availabilityError, setAvailabilityError] = useState("");
+  const [availabilityVersion, setAvailabilityVersion] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setAvailableTimes([]);
+    setAvailabilityError("");
+
+    if (!formData.appointment_date) return () => controller.abort();
+
+    async function loadAvailability() {
+      setLoadingTimes(true);
+      try {
+        const params = new URLSearchParams({
+          date: formData.appointment_date,
+          preparer: REALTY_PREPARER,
+          duration_minutes: "30",
+        });
+        const response = await fetch(
+          `${import.meta.env.VITE_API_URL}/api/appointments/availability?${params}`,
+          { signal: controller.signal }
+        );
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !Array.isArray(data.availableTimes)) {
+          throw new Error(data.message || "Could not load available times.");
+        }
+        if (!controller.signal.aborted) setAvailableTimes(data.availableTimes);
+      } catch (error) {
+        if (error.name !== "AbortError" && !controller.signal.aborted) {
+          setAvailabilityError(error.message || "Could not load available times.");
+        }
+      } finally {
+        if (!controller.signal.aborted) setLoadingTimes(false);
+      }
+    }
+
+    loadAvailability();
+    return () => controller.abort();
+  }, [formData.appointment_date, availabilityVersion]);
 
   function handleChange(e) {
     const { name, value } = e.target;
+    setStatus({ message: "", type: "" });
     setFormData((prev) => ({
       ...prev,
       [name]: value,
+      ...(name === "appointment_date" ? { appointment_time: "" } : {}),
     }));
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
+
+    if (!availableTimes.includes(formData.appointment_time)) {
+      setStatus({
+        message: "Choose an available date and time.",
+        type: "error",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
     setStatus({ message: "Sending...", type: "sending" });
 
@@ -46,7 +111,7 @@ function RealtyBookingForm() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(formData),
+          body: JSON.stringify({ ...formData, duration_minutes: 30 }),
         }
       );
 
@@ -74,6 +139,10 @@ function RealtyBookingForm() {
           message: data.message || "Something went wrong. Please try again.",
           type: "error",
         });
+        if (data.message?.includes("unavailable") || data.message?.includes("passed")) {
+          setFormData((current) => ({ ...current, appointment_time: "" }));
+          setAvailabilityVersion((current) => current + 1);
+        }
       }
     } catch (error) {
       setStatus({
@@ -198,6 +267,8 @@ function RealtyBookingForm() {
                 id="appointment_date"
                 type="date"
                 name="appointment_date"
+                min={easternTodayKey()}
+                required
                 value={formData.appointment_date}
                 onChange={handleChange}
               />
@@ -211,44 +282,34 @@ function RealtyBookingForm() {
               <select
                 id="appointment_time"
                 name="appointment_time"
+                required
+                disabled={
+                  !formData.appointment_date ||
+                  loadingTimes ||
+                  Boolean(availabilityError) ||
+                  availableTimes.length === 0
+                }
                 value={formData.appointment_time}
                 onChange={handleChange}
               >
-                <option value="">Select Time</option>
-                <option value="9:00 AM">9:00 AM</option>
-                <option value="9:15 AM">9:15 AM</option>
-                <option value="9:30 AM">9:30 AM</option>
-                <option value="9:45 AM">9:45 AM</option>
-                <option value="10:00 AM">10:00 AM</option>
-                <option value="10:15 AM">10:15 AM</option>
-                <option value="10:30 AM">10:30 AM</option>
-                <option value="10:45 AM">10:45 AM</option>
-                <option value="11:00 AM">11:00 AM</option>
-                <option value="11:15 AM">11:15 AM</option>
-                <option value="11:30 AM">11:30 AM</option>
-                <option value="11:45 AM">11:45 AM</option>
-                <option value="12:00 PM">12:00 PM</option>
-                <option value="12:15 PM">12:15 PM</option>
-                <option value="12:30 PM">12:30 PM</option>
-                <option value="12:45 PM">12:45 PM</option>
-                <option value="1:00 PM">1:00 PM</option>
-                <option value="1:15 PM">1:15 PM</option>
-                <option value="1:30 PM">1:30 PM</option>
-                <option value="1:45 PM">1:45 PM</option>
-                <option value="2:00 PM">2:00 PM</option>
-                <option value="2:15 PM">2:15 PM</option>
-                <option value="2:30 PM">2:30 PM</option>
-                <option value="2:45 PM">2:45 PM</option>
-                <option value="3:00 PM">3:00 PM</option>
-                <option value="3:15 PM">3:15 PM</option>
-                <option value="3:30 PM">3:30 PM</option>
-                <option value="3:45 PM">3:45 PM</option>
-                <option value="4:00 PM">4:00 PM</option>
-                <option value="4:15 PM">4:15 PM</option>
-                <option value="4:30 PM">4:30 PM</option>
-                <option value="4:45 PM">4:45 PM</option>
-                <option value="5:00 PM">5:00 PM</option>
+                <option value="">
+                  {loadingTimes ? "Loading available times..." : "Select Time"}
+                </option>
+                {availableTimes.map((time) => (
+                  <option key={time} value={time}>{time}</option>
+                ))}
               </select>
+              {availabilityError && (
+                <p className="form-status error">{availabilityError}</p>
+              )}
+              {formData.appointment_date &&
+                !loadingTimes &&
+                !availabilityError &&
+                availableTimes.length === 0 && (
+                  <p className="form-status error">
+                    No available times for this date. Please choose another day.
+                  </p>
+                )}
             </div>
 
             <div className="realty-field">

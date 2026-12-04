@@ -1,5 +1,6 @@
 import { ObjectId } from "mongodb";
 import { getDatabase } from "../config/mongo.js";
+import { unwrapMongoResult } from "../utils/mongoResult.js";
 
 function toId(value) {
     const id = String(value ?? "");
@@ -13,6 +14,10 @@ function toAppointment(doc) {
     return { ...rest, id: String(_id) };
 }
 
+function toAppointments(docs) {
+    return (docs ?? []).map(toAppointment);
+}
+
 async function getRealtyAppointmentCollection() {
     const db = await getDatabase();
     return db.collection("realty_appointments");
@@ -21,6 +26,20 @@ async function getRealtyAppointmentCollection() {
 export async function getRealtyAppointmentsService() {
     const collection = await getRealtyAppointmentCollection();
     const docs = await collection.find({}).sort({ created_at: -1 }).toArray();
+
+    // Match the tax appointment API shape. CRM actions rely on `id`; returning
+    // raw `_id` documents made realty rows impossible to edit or cancel.
+    return { data: toAppointments(docs), error: null };
+}
+
+export async function getRealtyAvailabilityService(date) {
+    const collection = await getRealtyAppointmentCollection();
+    const docs = await collection
+        .find({
+            appointment_date: date,
+            status: { $in: ["pending", "booked", "confirmed", "blocked"] },
+        })
+        .toArray();
 
     return { data: docs, error: null };
 }
@@ -46,7 +65,7 @@ export async function confirmRealtyAppointmentService(id) {
         { returnDocument: "after" }
     );
 
-    if (!updated.value) {
+    if (!unwrapMongoResult(updated)) {
         updated = await collection.findOneAndUpdate(
             { _id: id },
             { $set: { status: "confirmed" } },
@@ -55,7 +74,7 @@ export async function confirmRealtyAppointmentService(id) {
     }
 
     return {
-        data: updated.value ? [toAppointment(updated.value)] : [],
+        data: unwrapMongoResult(updated) ? [toAppointment(unwrapMongoResult(updated))] : [],
         error: null,
     };
 }
@@ -68,7 +87,7 @@ export async function cancelRealtyAppointmentService(id) {
         { returnDocument: "after" }
     );
 
-    if (!updated.value) {
+    if (!unwrapMongoResult(updated)) {
         updated = await collection.findOneAndUpdate(
             { _id: id },
             { $set: { status: "cancelled" } },
@@ -77,7 +96,7 @@ export async function cancelRealtyAppointmentService(id) {
     }
 
     return {
-        data: updated.value ? [toAppointment(updated.value)] : [],
+        data: unwrapMongoResult(updated) ? [toAppointment(unwrapMongoResult(updated))] : [],
         error: null,
     };
 }
@@ -91,7 +110,7 @@ export async function archiveRealtyAppointmentService(id) {
     );
 
     return {
-        data: updated.value ? [toAppointment(updated.value)] : [],
+        data: unwrapMongoResult(updated) ? [toAppointment(unwrapMongoResult(updated))] : [],
         error: null,
     };
 }
@@ -116,7 +135,7 @@ export async function updateRealtyAppointmentService(id, payload) {
     );
 
     return {
-        data: updated.value ? [toAppointment(updated.value)] : [],
+        data: unwrapMongoResult(updated) ? [toAppointment(unwrapMongoResult(updated))] : [],
         error: null,
     };
 }
@@ -128,7 +147,7 @@ export async function deleteRealtyAppointmentService(id) {
     });
 
     return {
-        data: deleted.value ? [toAppointment(deleted.value)] : [],
+        data: unwrapMongoResult(deleted) ? [toAppointment(unwrapMongoResult(deleted))] : [],
         error: null,
     };
 }
