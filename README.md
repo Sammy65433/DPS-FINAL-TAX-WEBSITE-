@@ -36,6 +36,7 @@ Full-stack web application for DPS Professional Tax Services and DPS Realty. Pro
 - Instant answers for hours, booking, realty, documents, pricing, contact details, and missing confirmation emails; Groq handles other questions and a useful DPS fallback remains available if Groq is unavailable
 - Assistant now also answers rescheduling/cancellation (private manage link from the confirmation email), payment options (Venmo @DPSTax, Cash App $DPSTAX1811, Zelle/Apple Pay 862-766-1725), 2027 federal filing deadlines, what-to-bring checklists, walk-ins, languages, IRS e-file authorization, refund/transcript IRS tools, the RC Realty Group partner contact, and each individual service page
 - Chat widget adds one-tap quick actions (Book, Pricing, Checklist, Upload, Call) plus new suggested questions for rescheduling, payments, deadlines, and checklists
+- The office map below the contact form now sits in a branded frame: gold/teal/purple gradient border, dark teal-to-purple panel, lavender location icon, “Our Location / Visit DPS in Maplewood” serif title with a gold-to-purple bar, the street address, and a Get Directions button
 - Qwen is tried first because it is enabled for the current Groq project; GPT-OSS models remain fallbacks. A real Qwen response was verified, and the widget formats its bullets, numbered steps, bold text, and links correctly
 - Customer privacy guidance in chat: no SSNs, passwords, banking details, or documents
 - DPS branding (teal/purple/gold), responsive layouts, show-password auth controls

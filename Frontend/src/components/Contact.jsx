@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FaChevronLeft, FaChevronRight, FaEnvelope } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight, FaEnvelope, FaMapMarkerAlt, FaExternalLinkAlt } from "react-icons/fa";
 import DpsTicker from "./DpsTicker";
 
 const contactPhotos = [
@@ -284,16 +284,40 @@ function Contact() {
         </div>
 
         <div className="map-embed">
-          <iframe
-            src="https://www.google.com/maps?q=1811+Springfield+Ave+Maplewood+NJ+07040&output=embed"
-            width="100%"
-            height="280"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="DPS Professional Tax Services Location"
-          />
+          <div className="map-embed-header">
+            <div className="map-embed-title">
+              <span className="map-embed-icon">
+                <FaMapMarkerAlt aria-hidden="true" />
+              </span>
+              <div>
+                <p className="map-embed-eyebrow">Our Location</p>
+                <h3>Visit DPS in Maplewood</h3>
+              </div>
+            </div>
+            <a
+              className="map-embed-directions"
+              href="https://www.google.com/maps?q=1811+Springfield+Ave,+Maplewood,+NJ+07040"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get Directions <FaExternalLinkAlt aria-hidden="true" />
+            </a>
+          </div>
+          <p className="map-embed-address">
+            1811 Springfield Ave, Maplewood, NJ 07040
+          </p>
+          <div className="map-embed-frame">
+            <iframe
+              src="https://www.google.com/maps?q=1811+Springfield+Ave+Maplewood+NJ+07040&output=embed"
+              width="100%"
+              height="300"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="DPS Professional Tax Services Location"
+            />
+          </div>
         </div>
       </div>
     </section>
