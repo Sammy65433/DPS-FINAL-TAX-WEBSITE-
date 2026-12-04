@@ -10,14 +10,27 @@ import {
     resetCustomerPassword,
 } from "../controllers/customerAuthController.js";
 import { findCustomerByEmailService, updateCustomerService } from "../services/customerService.js";
+import { createRateLimiter } from "../middleware/rateLimit.js";
 
 const router = Router();
 
-router.post("/register", registerCustomer);
-router.post("/login", loginCustomer);
+const credentialLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    message: "Too many sign-in attempts. Please wait 15 minutes and try again.",
+});
+
+const registrationLimiter = createRateLimiter({
+    windowMs: 60 * 60 * 1000,
+    max: 20,
+    message: "Too many requests from this connection. Please try again later.",
+});
+
+router.post("/register", registrationLimiter, registerCustomer);
+router.post("/login", credentialLimiter, loginCustomer);
 router.post("/confirm-email", confirmCustomerEmail);
-router.post("/forgot-password", forgotCustomerPassword);
-router.post("/reset-password", resetCustomerPassword);
+router.post("/forgot-password", credentialLimiter, forgotCustomerPassword);
+router.post("/reset-password", credentialLimiter, resetCustomerPassword);
 
 router.get("/me", requireCustomer, getCustomerMe);
 

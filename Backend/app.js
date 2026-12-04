@@ -10,8 +10,16 @@ import customerDocumentRoutes from "./routes/customerDocumentRoutes.js";
 import staffDocumentRoutes from "./routes/staffDocumentRoutes.js";
 import staffRoutes from "./routes/staffRoutes.js";
 import aiRoutes from "./routes/aiRoutes.js";
+import { securityHeaders } from "./middleware/securityHeaders.js";
 
 const app = express();
+
+// Render sits behind one proxy, so this keeps client IPs accurate for the
+// login rate limiter instead of counting every visitor as the proxy.
+app.set("trust proxy", 1);
+app.disable("x-powered-by");
+
+app.use(securityHeaders);
 
 app.use(
     cors({
