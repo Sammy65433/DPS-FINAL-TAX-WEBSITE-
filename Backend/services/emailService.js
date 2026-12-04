@@ -7,7 +7,7 @@ async function sendEmail(payload) {
         // API key was configured at all. Booking persistence still proceeds.
         return { data: null, error: null, skipped: true };
     }
-    return sendEmail(payload);
+    return resend.emails.send(payload);
 }
 
 export function buildEmailTemplate({
@@ -111,9 +111,15 @@ export async function sendAppointmentUpdateEmail(appointment) {
       `,
         });
 
-        console.log("Updated appointment email sent:", result);
+        if (result.error) {
+            console.error("Updated appointment email failed:", result.error);
+        } else {
+            console.log("Updated appointment email sent:", result?.data?.id ?? result);
+        }
+        return result;
     } catch (error) {
         console.error("Error sending updated appointment email:", error);
+        return { data: null, error: { message: error.message } };
     }
 }
 
@@ -139,9 +145,15 @@ export async function sendRealtyUpdateEmail(appointment) {
       `,
         });
 
-        console.log("Updated realty appointment email sent:", result);
+        if (result.error) {
+            console.error("Updated realty appointment email failed:", result.error);
+        } else {
+            console.log("Updated realty appointment email sent:", result?.data?.id ?? result);
+        }
+        return result;
     } catch (error) {
         console.error("Error sending updated realty appointment email:", error);
+        return { data: null, error: { message: error.message } };
     }
 }
 
@@ -397,7 +409,11 @@ export async function sendCustomerRescheduleEmail(appointment, manageToken) {
 
   if (result.error) {
     console.error("Reschedule email failed:", result.error);
+  } else {
+    console.log("Reschedule email sent:", result?.data?.id ?? result);
   }
+
+  return result;
 }
 export async function sendAppointmentCancellationEmail(appointment) {
   const date = appointment.appointment_date ? new Date(appointment.appointment_date + "T00:00:00") : null;

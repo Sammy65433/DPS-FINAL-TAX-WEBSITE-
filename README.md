@@ -81,6 +81,7 @@ Full-stack web application for DPS Professional Tax Services and DPS Realty. Pro
 - Booking API responses include `confirmationEmailSent`; the customer sees a clear “booked, but email could not be sent” message instead of a silent email failure
 - Customer and office email calls are handled separately so one failure does not prevent the other
 - If `RESEND_API_KEY` is absent, the API starts without crashing and email sending is skipped; production uses the real Resend client when configured
+- Fixed the shared email helper so confirmation, reschedule, update, and cancellation messages are actually delivered through Resend; live sends for all four message types were verified with real API responses
 
 ## CRM Connection
 
