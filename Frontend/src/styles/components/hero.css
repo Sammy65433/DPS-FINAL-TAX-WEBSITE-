@@ -82,9 +82,21 @@
 .hero p.lead {
   max-width: 650px;
   margin: 0 0 1.8rem;
-  color: #edf7f5;
-  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid rgba(245, 211, 108, 0.85);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(
+    120deg,
+    rgba(245, 211, 108, 0.14),
+    rgba(110, 66, 168, 0.2)
+  );
+  color: #f5e7c0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.015em;
   line-height: 1.8;
+  text-shadow: 0 2px 8px rgba(8, 32, 38, 0.3);
 }
 
 .irs-note {
