@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import { clearCustomerToken, getCustomerToken } from "../lib/customerAuth";
 import CustomerDocuments from "../components/CustomerDocuments";
+import { FaShieldAlt, FaUserCheck } from "react-icons/fa";
 
 const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
 
@@ -100,7 +101,10 @@ export default function ClientPortal() {
 
                     {customer && (
                         <>
-                            <p>Signed in as <strong>{customer.email}</strong>.</p>
+                            <p className="client-signed-in">
+                                <FaUserCheck aria-hidden="true" />
+                                <span>Signed in as <strong>{customer.email}</strong>.</span>
+                            </p>
                             <div className="client-portal-birthday">
                                 <label htmlFor="client-birthday">Your birthday (optional)</label>
                                 <div className="client-birthday-row">
@@ -124,10 +128,13 @@ export default function ClientPortal() {
                                     </p>
                                 )}
                             </div>
-                            <p>
-                                For secure document upload and downloads, use the existing
-                                CCH iFirm portal. Your DPS website login does not automatically
-                                sign you in to CCH iFirm.
+                            <p className="client-portal-note">
+                                <FaShieldAlt aria-hidden="true" />
+                                <span>
+                                    For secure document upload and downloads, use the
+                                    existing CCH iFirm portal. Your DPS website login
+                                    does not automatically sign you in to CCH iFirm.
+                                </span>
                             </p>
                             <CustomerDocuments />
 

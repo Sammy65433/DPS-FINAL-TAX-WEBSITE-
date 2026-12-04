@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getCustomerToken } from "../lib/customerAuth";
+import { FaFilePdf } from "react-icons/fa";
 
 const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -201,7 +202,10 @@ export default function CustomerDocuments() {
                 <ul>
                     {documents.map((item) => (
                         <li key={item.id}>
-                            {item.original_name} ({Math.ceil(item.file_size / 1024)} KB)
+                            <FaFilePdf aria-hidden="true" />
+                            <span>
+                                {item.original_name} ({Math.ceil(item.file_size / 1024)} KB)
+                            </span>
                         </li>
                     ))}
                 </ul>
