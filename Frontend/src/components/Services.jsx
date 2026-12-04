@@ -85,9 +85,9 @@ function Services() {
       <div className="container">
         <div className="services-heading">
           <p className="eyebrow">What we do</p>
-          <h2>Services</h2>
+          <h2>SERVICES</h2>
           <p className="section-text">
-            Practical Support for Individuals, Families, & Small Businesses.
+            Practical Support For Individuals, Families, & Small Businesses.
           </p>
         </div>
 

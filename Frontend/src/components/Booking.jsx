@@ -15,29 +15,29 @@ import {
 
 const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
 const SERVICES = [
-  { name: "Tax Consultation", duration: 15, description: "Discuss your tax questions and next steps.", image: "/tax-desktop.jpg" },
-  { name: "Personal Tax Preparation", duration: 90, description: "Get help preparing an individual tax return.", image: "/pricing-page-taxes-w4.jpg" },
-  { name: "Business Tax Preparation", duration: 120, description: "Review and prepare your business tax return.", image: "/pricing-page-taxes-smallbuisness.jpg" },
-  { name: "Notary Public", duration: 15, description: "Have an eligible document notarized in our office.", image: "/notary-2.jpg" },
-  { name: "Mobile Notary Public", duration: 15, description: "Arrange notarization at an agreed location.", image: "/notary2.jpg" },
-  { name: "S Corporation", duration: 120, description: "Get help preparing an S corporation tax return.", image: "/corp-busness1.jpg" },
+  { name: "Tax Consultation", duration: 15, description: "Discuss Your Tax Questions & Next Steps.", image: "/tax-desktop.jpg" },
+  { name: "Personal Tax Preparation", duration: 90, description: "Get Help Preparing an Individual Tax Return.", image: "/pricing-page-taxes-w4.jpg" },
+  { name: "Business Tax Preparation", duration: 120, description: "Review and Prepare Your Business Tax Return.", image: "/pricing-page-taxes-smallbuisness.jpg" },
+  { name: "Notary Public", duration: 15, description: "Have an Eligible Document Notarized in our Office.", image: "/notary-2.jpg" },
+  { name: "Mobile Notary Public", duration: 15, description: "Arrange Notarization at an Agreed Location.", image: "/notary2.jpg" },
+  { name: "S Corporation", duration: 120, description: "Get Help Preparing an S corporation Tax Return.", image: "/corp-busness1.jpg" },
   { name: "Amended Return", duration: 60, description: "Review changes needed to a previously filed return.", image: "/tax return2.jpg" },
-  { name: "Partnership, LLC & Form 8825", duration: 60, description: "Discuss partnership or LLC filings and Form 8825.", image: "/corp-busness2.jpg" },
-  { name: "Return for Estates and Trusts", duration: 90, description: "Get help with an estate or trust tax return.", image: "/tax-desktop.jpg" },
-  { name: "Tax Return Pickup", duration: 60, description: "Schedule a time to collect your completed return.", image: "/tax return2.jpg" },
-  { name: "Translation", duration: 30, description: "Discuss translation needs for your documents.", image: "/transla1.jpg" },
-  { name: "Form Preparation Support", duration: 60, description: "Get help organizing forms using information you provide.", image: "/transla2.jpg" },
-  { name: "Copy & Fax", duration: 15, description: "Make copies or send documents by fax.", image: "/copy2.jpg" },
-  { name: "Other Services", duration: 30, description: "Tell us what you need help with.", image: "/trusted-com1.jpg" },
-  { name: "Business Services", duration: 120, description: "Discuss your small-business service needs.", image: "/pro2.jpg" },
+  { name: "Partnership, LLC & Form 8825", duration: 60, description: "Discuss Partnership or LLC Filings and Form 8825.", image: "/corp-busness2.jpg" },
+  { name: "Return for Estates and Trusts", duration: 90, description: "Get Help with an Estate or Trust Tax Return.", image: "/tax-desktop.jpg" },
+  { name: "Tax Return Pickup", duration: 60, description: "Schedule a Time to Collect Your Completed Return.", image: "/tax return2.jpg" },
+  { name: "Translation", duration: 30, description: "Discuss Translation Needs For Your Documents.", image: "/transla1.jpg" },
+  { name: "Form Preparation Support", duration: 60, description: "Get Help Organizing Forms Using Information You Provide.", image: "/transla2.jpg" },
+  { name: "Copy & Fax", duration: 15, description: "Make Copies or Send Documents By Fax.", image: "/copy2.jpg" },
+  { name: "Other Services", duration: 30, description: "Tell Us What You Need Help With.", image: "/trusted-com1.jpg" },
+  { name: "Business Services", duration: 120, description: "Discuss Your Small-Business Service Needs.", image: "/pro2.jpg" },
 ];
 
 const REALTY_SERVICES = [
-  { name: "Buying a Home", duration: 30, description: "Meet with DPS Realty about buying a home.", realty: true, image: "/real-estate.jpg" },
-  { name: "Selling a Home", duration: 30, description: "Meet with DPS Realty about selling a home.", realty: true, image: "/real-estate-keys2.jpg" },
-  { name: "Renting", duration: 30, description: "Meet with DPS Realty about renting a property.", realty: true, image: "/real-estate.jpg" },
-  { name: "Investment Property", duration: 30, description: "Discuss investment properties with DPS Realty.", realty: true, image: "/real-estate-keys2.jpg" },
-  { name: "Real Estate Consultation", duration: 30, description: "General real estate consultation with DPS Realty.", realty: true, image: "/real-estate.jpg" },
+  { name: "Buying a Home", duration: 30, description: "Meet with DPS Realty about Buying a Home.", realty: true, image: "/real-estate.jpg" },
+  { name: "Selling a Home", duration: 30, description: "Meet with DPS Realty about Selling a Home.", realty: true, image: "/real-estate-keys2.jpg" },
+  { name: "Renting", duration: 30, description: "Meet with DPS Realty about Renting a Property.", realty: true, image: "/real-estate.jpg" },
+  { name: "Investment Property", duration: 30, description: "Discuss Investment Properties with DPS Realty.", realty: true, image: "/real-estate-keys2.jpg" },
+  { name: "Real Estate Consultation", duration: 30, description: "General Real Estate Consultation with DPS Realty.", realty: true, image: "/real-estate.jpg" },
 ];
 
 const REALTY_PREPARER = "DPS Realty";
@@ -566,10 +566,10 @@ function Booking() {
       <div className="container">
         <div className="booking-heading">
           <p className="eyebrow">Schedule Your Visit</p>
-          <h2 className="h2-sub">Book Your Appointment</h2>
+          <h2 className="h2-sub">BOOK YOUR APPOINTMENT</h2>
           <p className="section-text">
-            Choose one service, review your appointment, then select an
-            available time.
+            Choose One Service, Review Your Appointment, Then Select An
+            Available Time.
           </p>
         </div>
 
@@ -602,7 +602,7 @@ function Booking() {
               rel="noopener noreferrer"
               className="booking-portal-link booking-portal-link-secondary"
             >
-              Visit the Official IRS Website
+              Visit The Official IRS Website
               <FaExternalLinkAlt aria-hidden="true" />
             </a>
           </div>
@@ -681,8 +681,8 @@ function Booking() {
             ))}
           </div>
           <p className="booking-service-disclaimer">
-            Appointment lengths are provisional. Our team will confirm service
-            details and pricing.
+            Appointment Lengths are Provisional. Our Team Will Confirm Service
+            Details & Pricing.
           </p>
         </div>
 
@@ -717,7 +717,7 @@ function Booking() {
                   setStatus({ message: "", type: "" });
                 }}
               >
-                Change service
+                Change Service
               </button>
             </div>
 
