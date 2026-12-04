@@ -327,3 +327,175 @@
     height: 240px;
   }
 }
+
+/* Translation-style branding: opaque panels, serif gold headings, lavender icons */
+
+.full-purpose-section .full-purpose-heading {
+  max-width: 980px;
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(245, 211, 108, 0.45);
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+  box-shadow: 0 16px 35px rgba(18, 27, 39, 0.16);
+  text-align: center;
+}
+
+.full-purpose-section .full-purpose-heading .eyebrow {
+  display: inline-block;
+  color: #f5e7c0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(8, 32, 38, 0.3);
+}
+
+.full-purpose-section .full-purpose-heading h1 {
+  color: #fff;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-shadow: 0 3px 16px rgba(8, 32, 38, 0.35);
+}
+
+.full-purpose-section .full-purpose-heading h1::after {
+  content: "";
+  display: block;
+  width: min(280px, 70%);
+  height: 3px;
+  margin: 0.85rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #f5d36c 0%,
+    rgba(245, 211, 108, 0.72) 38%,
+    rgba(110, 66, 168, 0.72) 75%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+}
+
+.full-purpose-section .full-purpose-heading > p:not(.eyebrow) {
+  color: #f5e7c0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.8;
+  text-shadow: 0 2px 8px rgba(8, 32, 38, 0.3);
+}
+
+
+.full-purpose-section .full-purpose-logo {
+  border: 2px solid rgba(245, 211, 108, 0.75);
+  box-shadow: 0 8px 22px rgba(10, 35, 40, 0.28);
+}
+
+.full-purpose-section .purpose-card {
+  border-color: rgba(245, 211, 108, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(11, 56, 60, 0.94),
+    rgba(43, 24, 76, 0.94)
+  );
+}
+
+.full-purpose-section .purpose-card:hover {
+  border-color: rgba(245, 211, 108, 0.6);
+}
+
+.full-purpose-section .purpose-icon {
+  border: 1px solid rgba(231, 199, 255, 0.45);
+  background: rgba(231, 199, 255, 0.15);
+  color: #e7c7ff;
+  box-shadow: 0 6px 16px rgba(8, 32, 38, 0.22);
+}
+
+.full-purpose-section .purpose-card h2 {
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.full-purpose-section .purpose-detail-block {
+  border-color: rgba(245, 211, 108, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(11, 56, 60, 0.94),
+    rgba(43, 24, 76, 0.94)
+  );
+}
+
+.full-purpose-section .purpose-detail-title {
+  flex-wrap: wrap;
+}
+
+.full-purpose-section .purpose-detail-title::after {
+  content: "";
+  flex-basis: 100%;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #f5d36c 0%,
+    rgba(245, 211, 108, 0.72) 38%,
+    rgba(110, 66, 168, 0.48) 75%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+}
+
+.full-purpose-section .purpose-detail-title svg {
+  color: #e7c7ff;
+  filter: drop-shadow(0 1px 3px rgba(8, 32, 38, 0.3));
+}
+
+.full-purpose-section .purpose-detail-block h2 {
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.full-purpose-section .purpose-note {
+  border-color: rgba(245, 211, 108, 0.4);
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+}
+
+.full-purpose-section .purpose-note svg {
+  color: #e7c7ff;
+}
+
+.full-purpose-section .purpose-cta {
+  border-color: rgba(245, 211, 108, 0.4);
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+}
+
+.full-purpose-section .purpose-cta h2 {
+  text-shadow: 0 2px 10px rgba(8, 32, 38, 0.3);
+}
+
+/* Title Case headings and hero copy */
+.full-purpose-section h1,
+.full-purpose-section h2,
+.full-purpose-section h3,
+.full-purpose-section .full-purpose-heading > p:not(.eyebrow) {
+  text-transform: capitalize;
+}

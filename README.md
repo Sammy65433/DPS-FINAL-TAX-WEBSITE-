@@ -52,6 +52,7 @@ Full-stack web application for DPS Professional Tax Services and DPS Realty. Pro
 - Translation page cards now use more opaque teal/purple panels for readability, and the “Ready to Get Started?” CTA sits inside the page section so there is no white gap between the content and the CTA
 - The Tax Preparation hero now matches the Translation hero: the same opaque teal/purple panel, 22px rounded corners, 980px width, and a serif gold intro paragraph at the same size
 - Pricing and Contact pages now use that same opaque panel styling: serif gold eyebrow and intro, larger serif title with a gold-to-purple bar, Poppins group headings with lavender icons and section bars, and gold-trimmed cards, payment panel, and CTA buttons
+- Taxpayer Resources, Client Feedback, About Us, Our Purpose, and Moments at DPS now use the same opaque teal/purple panels, serif gold hero copy, Poppins card headings, lavender icons, and gold-trimmed CTAs; their headings and hero intros are Title Cased
 - Contact page tax-season hours now match the published schedule (Mon–Fri 9 AM–9 PM, Sat 10 AM–7 PM)
 
 ### Booking

@@ -188,3 +188,123 @@
     width: 100%;
   }
 }
+
+/* Translation-style branding: opaque panels, serif gold headings, lavender icons */
+
+.full-testimonials-section .full-testimonials-heading {
+  max-width: 980px;
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(245, 211, 108, 0.45);
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+  box-shadow: 0 16px 35px rgba(18, 27, 39, 0.16);
+  text-align: center;
+}
+
+.full-testimonials-section .full-testimonials-heading .eyebrow {
+  display: inline-block;
+  color: #f5e7c0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(8, 32, 38, 0.3);
+}
+
+.full-testimonials-section .full-testimonials-heading h1 {
+  color: #fff;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-shadow: 0 3px 16px rgba(8, 32, 38, 0.35);
+}
+
+.full-testimonials-section .full-testimonials-heading h1::after {
+  content: "";
+  display: block;
+  width: min(280px, 70%);
+  height: 3px;
+  margin: 0.85rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #f5d36c 0%,
+    rgba(245, 211, 108, 0.72) 38%,
+    rgba(110, 66, 168, 0.72) 75%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+}
+
+.full-testimonials-section .full-testimonials-heading > p:last-child {
+  color: #f5e7c0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.8;
+  text-shadow: 0 2px 8px rgba(8, 32, 38, 0.3);
+}
+
+
+.full-testimonials-section .full-testimonial-card {
+  border-color: rgba(245, 211, 108, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(11, 56, 60, 0.94),
+    rgba(43, 24, 76, 0.94)
+  );
+}
+
+.full-testimonials-section .full-testimonial-badge {
+  border: 1px solid rgba(245, 211, 108, 0.55);
+  background: linear-gradient(
+    120deg,
+    rgba(245, 211, 108, 0.16),
+    rgba(110, 66, 168, 0.26)
+  );
+  color: #f5e7c0;
+}
+
+.full-testimonials-section .full-testimonial-badge svg {
+  color: #e7c7ff;
+}
+
+.full-testimonials-section .full-testimonial-card h2 {
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.full-testimonials-section .full-testimonials-cta {
+  border-color: rgba(245, 211, 108, 0.4);
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+}
+
+.full-testimonials-section .full-testimonials-cta h2 {
+  text-shadow: 0 2px 10px rgba(8, 32, 38, 0.3);
+}
+
+.full-testimonials-section .full-testimonials-actions a {
+  border: 1px solid rgba(245, 211, 108, 0.6);
+}
+
+/* Title Case headings and hero copy */
+.full-testimonials-section h1,
+.full-testimonials-section h2,
+.full-testimonials-section h3,
+.full-testimonials-section .full-testimonials-heading > p:last-child {
+  text-transform: capitalize;
+}

@@ -330,3 +330,197 @@
     width: 100%;
   }
 }
+
+/* Translation-style branding: opaque panels, serif gold headings, lavender icons */
+.taxpayer-resources-page .taxpayer-hero-card {
+  max-width: 980px;
+  padding: 2.5rem 2rem;
+  border-color: rgba(245, 211, 108, 0.45);
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+}
+
+.taxpayer-resources-page .taxpayer-hero-card .eyebrow {
+  display: inline-block;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 10px rgba(8, 32, 38, 0.3);
+}
+
+.taxpayer-resources-page .taxpayer-hero-card h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-shadow: 0 3px 16px rgba(8, 32, 38, 0.35);
+}
+
+.taxpayer-resources-page .taxpayer-hero-card h1::after {
+  content: "";
+  display: block;
+  width: min(280px, 70%);
+  height: 3px;
+  margin: 0.85rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #f5d36c 0%,
+    rgba(245, 211, 108, 0.72) 38%,
+    rgba(110, 66, 168, 0.72) 75%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+}
+
+.taxpayer-resources-page .taxpayer-hero-card > p:last-child {
+  color: #f5e7c0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.8;
+  text-shadow: 0 2px 8px rgba(8, 32, 38, 0.3);
+}
+
+.taxpayer-resources-page .taxpayer-forms-card {
+  border: 1px solid rgba(245, 211, 108, 0.4);
+  border-radius: 18px;
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+  box-shadow: 0 16px 35px rgba(18, 27, 39, 0.16);
+}
+
+.taxpayer-resources-page .taxpayer-forms-card h2 {
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.taxpayer-resources-page .taxpayer-forms-card h2::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #f5d36c 0%,
+    rgba(245, 211, 108, 0.72) 38%,
+    rgba(110, 66, 168, 0.48) 75%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+}
+
+.taxpayer-resources-page .taxpayer-resource-card,
+.taxpayer-resources-page .taxpayer-form-card {
+  border-color: rgba(245, 211, 108, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(11, 56, 60, 0.94),
+    rgba(43, 24, 76, 0.94)
+  );
+}
+
+.taxpayer-resources-page .taxpayer-resource-card:hover,
+.taxpayer-resources-page .taxpayer-form-card:hover {
+  border-color: rgba(245, 211, 108, 0.6);
+  background: linear-gradient(
+    160deg,
+    rgba(14, 68, 72, 0.96),
+    rgba(52, 29, 90, 0.96)
+  );
+}
+
+.taxpayer-resources-page .taxpayer-resource-card h2,
+.taxpayer-resources-page .taxpayer-form-card h3 {
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.taxpayer-resources-page .taxpayer-icon-wrap {
+  border: 1px solid rgba(231, 199, 255, 0.45);
+  border-radius: 12px;
+  background: rgba(231, 199, 255, 0.15);
+  color: #e7c7ff;
+  box-shadow: 0 6px 16px rgba(8, 32, 38, 0.22);
+}
+
+.taxpayer-resources-page .taxpayer-card-link,
+.taxpayer-resources-page .taxpayer-form-card .taxpayer-card-link {
+  color: #f7eaff;
+}
+
+.taxpayer-resources-page .taxpayer-card-link svg {
+  color: #e7c7ff;
+}
+
+.taxpayer-resources-page .taxpayer-guidance > div {
+  border-color: rgba(245, 211, 108, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(11, 56, 60, 0.94),
+    rgba(43, 24, 76, 0.94)
+  );
+}
+
+.taxpayer-resources-page .taxpayer-guidance > div > svg {
+  color: #e7c7ff;
+  filter: drop-shadow(0 1px 3px rgba(8, 32, 38, 0.3));
+}
+
+.taxpayer-resources-page .taxpayer-guidance h2 {
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.taxpayer-resources-page .taxpayer-guidance a {
+  color: #f7eaff;
+}
+
+.taxpayer-resources-page .taxpayer-guidance a svg {
+  color: #e7c7ff;
+}
+
+.taxpayer-resources-page .taxpayer-bottom-card {
+  border-color: rgba(245, 211, 108, 0.4);
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+}
+
+.taxpayer-resources-page .taxpayer-bottom-card h2 {
+  text-shadow: 0 2px 10px rgba(8, 32, 38, 0.3);
+}
+
+.taxpayer-resources-page .taxpayer-bottom-actions a {
+  border: 1px solid rgba(245, 211, 108, 0.6);
+}
+
+.taxpayer-resources-page .taxpayer-photo-card {
+  border-color: rgba(245, 211, 108, 0.35);
+}
+
+/* Title Case headings and hero copy */
+.taxpayer-resources-page h1,
+.taxpayer-resources-page h2,
+.taxpayer-resources-page h3,
+.taxpayer-resources-page .taxpayer-hero-card > p:last-child {
+  text-transform: capitalize;
+}

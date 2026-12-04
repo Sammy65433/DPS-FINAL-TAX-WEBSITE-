@@ -440,3 +440,159 @@
 .about-heading .about-lead {
   color: #f1f7f6;
 }
+
+/* Translation-style branding: opaque panels, serif gold headings, lavender icons */
+
+.about-page .about-heading {
+  max-width: 980px;
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(245, 211, 108, 0.45);
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
+  );
+  box-shadow: 0 16px 35px rgba(18, 27, 39, 0.16);
+  text-align: center;
+}
+
+.about-page .about-heading .eyebrow {
+  display: inline-block;
+  color: #f5e7c0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(8, 32, 38, 0.3);
+}
+
+.about-page .about-heading h1 {
+  color: #fff;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-shadow: 0 3px 16px rgba(8, 32, 38, 0.35);
+}
+
+.about-page .about-heading h1::after {
+  content: "";
+  display: block;
+  width: min(280px, 70%);
+  height: 3px;
+  margin: 0.85rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #f5d36c 0%,
+    rgba(245, 211, 108, 0.72) 38%,
+    rgba(110, 66, 168, 0.72) 75%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+}
+
+.about-page .about-heading .about-lead {
+  color: #f5e7c0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.8;
+  text-shadow: 0 2px 8px rgba(8, 32, 38, 0.3);
+}
+
+
+.about-page .about-story,
+.about-page .about-photo-card,
+.about-page .about-detail-card {
+  border-color: rgba(245, 211, 108, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(11, 56, 60, 0.94),
+    rgba(43, 24, 76, 0.94)
+  );
+}
+
+.about-page .about-story h2,
+.about-page .about-card-heading h2,
+.about-page .about-detail-card h2 {
+  color: #fff;
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+
+.about-page .about-card-heading {
+  flex-wrap: wrap;
+}
+
+.about-page .about-card-heading::after {
+  content: "";
+  flex-basis: 100%;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #f5d36c 0%,
+    rgba(245, 211, 108, 0.72) 38%,
+    rgba(110, 66, 168, 0.48) 75%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+}
+
+.about-page .about-card-heading svg {
+  color: #e7c7ff;
+  filter: drop-shadow(0 1px 3px rgba(8, 32, 38, 0.3));
+}
+
+.about-page .about-hours-row {
+  border-bottom-color: rgba(245, 211, 108, 0.25);
+}
+
+.about-page .about-hours-row dd {
+  color: #f5d36c;
+  font-weight: 700;
+}
+
+.about-page .about-detail-card a,
+.about-page .about-directions {
+  color: #f7eaff;
+}
+
+.about-page .about-photo-card p {
+  color: #f5e7c0;
+}
+
+.about-page .about-contact-cta {
+  border-top: 3px solid rgba(245, 211, 108, 0.45);
+  border-bottom: 3px solid rgba(245, 211, 108, 0.45);
+}
+
+.about-page .about-contact-cta .eyebrow {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-style: italic;
+  color: #f5e7c0;
+  letter-spacing: 0.08em;
+}
+
+.about-page .about-contact-cta h2 {
+  text-shadow: 0 2px 10px rgba(8, 32, 38, 0.3);
+}
+
+.about-page .about-button-light {
+  border: 1px solid rgba(245, 211, 108, 0.6);
+}
+
+/* Title Case headings and hero copy */
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page .about-heading .about-lead {
+  text-transform: capitalize;
+}
