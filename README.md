@@ -28,6 +28,7 @@ Full-stack web application for DPS Professional Tax Services and DPS Realty. Pro
 ### Public Website
 - Homepage: hero, stats, services, process, testimonials, contact, realty preview
 - Service pages: Tax Prep, Notary, Immigration, Translation, Insurance, Copy & Fax, Business Services, Real Estate
+- The Tax Preparation page follows the footer design system: Poppins card headings, lavender icons, gold→purple section bars, gold/teal/purple hero and CTA panels, and a serif page title
 - Pricing page with service-specific booking buttons
 - Contact page, FAQ, Moments, How It Works, Purpose, Taxpayer Resources
 - Google Translate widget and dynamic ticker
