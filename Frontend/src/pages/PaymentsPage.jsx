@@ -128,22 +128,22 @@ function PaymentsPage() {
                 <div className="container">
                     <div className="pricing-hero-card">
                         <p className="eyebrow">DPS Professional Tax Services</p>
-                        <h1>Pricing</h1>
+                        <h1>PRICING</h1>
                         <p>
-                            Tax preparation fees vary based on the complexity of your
-                            filing and where you are located — pricing is set by city
-                            and state. Confirm your exact total with our office before
-                            making a payment.
+                            Tax Preparation Fees Vary Based on the Complexity of your
+                            Filing and where you are located — Pricing is set by City
+                            & State. Confirm Your Exact Total with Our Office Before
+                            Making a Payment.
                         </p>
                     </div>
 
                     <div className="pricing-cta pricing-cta--top">
                       <div>
-                        <h2>Need your exact price?</h2>
+                        <h2>Need Your Exact Price?</h2>
                         <p>
-                          Pricing varies by city and state. Call our office for a
-                          personalized quote, or book an appointment online and
-                          we’ll confirm the total before your visit.
+                          Pricing Varies By City & State. Call Our Office for a
+                          Personalized Quote, or Book an Appointment Online &
+                          We’ll Confirm the Total Before Your Visit.
                         </p>
                       </div>
                       <div className="pricing-actions">
@@ -179,7 +179,7 @@ function PaymentsPage() {
                                         <div className="pricing-card-content">
                                             <h3>{name}</h3>
                                             <p className="pricing-amount">
-                                                Pricing varies by city &amp; state
+                                                Pricing Varies By City &amp; State
                                             </p>
                                             <p className="pricing-detail">{detail}</p>
                                             <button
@@ -203,11 +203,11 @@ function PaymentsPage() {
 
                     <div className="pricing-cta">
                         <div>
-                            <h2>Get pricing for your needs</h2>
+                            <h2>Get Pricing For Your Needs</h2>
                             <p>
-                                Have multiple forms or a more complex return? Talk with our
+                                Have Multiple Forms or a more complex return? Talk with Our
                                 team about your situation and confirm the price before your
-                                appointment.
+                                Appointment.
                             </p>
                         </div>
 
@@ -232,9 +232,9 @@ function PaymentsPage() {
                             <h2>Payment Options</h2>
                         </div>
                         <p>
-                            Only send payment after confirming the amount with our office.
-                            Include your last name and tax year in the payment note so we can
-                            match your payment.
+                            Only Send Payment after confirming the amount with our Office.
+                            Include your Last Name and Tax Year in the Payment note so we can
+                            match your Payment.
                         </p>
 
                         <div className="pricing-payment-list">
@@ -263,7 +263,7 @@ function PaymentsPage() {
                     </div>
 
                     <div className="pricing-contact">
-                        <p>Questions about pricing, payments, or receipts?</p>
+                        <p>Questions About Pricing, Payments, or Receipts?</p>
                         <a href="tel:+19733272340">
                             <FaPhoneAlt aria-hidden="true" />
                             Call (973) 327-2340

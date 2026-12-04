@@ -22,9 +22,9 @@ function Translation() {
               <p className="eyebrow">Our Services</p>
               <h1>Translation Services</h1>
               <p className="section-text">
-                DPS Professional Tax Services Provides Translation Support to Help
+                DPS Professional Tax Services Provides Translation Support To Help
                 Clients Understand, Complete & Submit Important Documents with
-                Confidence. We work with Individuals and Families who need clear,
+                Confidence. We work with Individuals and Families Who Need Clear,
                 Professional Language Support for Personal, Business &
                 Administrative Paperwork.
               </p>
@@ -72,9 +72,9 @@ function Translation() {
               </div>
 
               <p>
-                We Help Clients who need Support Understanding Written Materials,
+                We Help Clients Who Need Support Understanding Written Materials,
                 Completing Forms & Communicating Important Information Clearly.
-                Our Translation Services are Designed to reduce confusion and make
+                Our Translation Services are Designed to Reduce Confusion & make
                 the Process Easier for Clients handling Time-Sensitive or
                 Important Documents.
               </p>
@@ -127,7 +127,7 @@ function Translation() {
               </div>
 
               <p>
-                We proudly Support Clients from a Wide range of Backgrounds &
+                We Proudly Support Clients from a Wide range of Backgrounds &
                 work to make Communication Easier through Multilingual Service.
                 Our goal is to help every Client Feel Understood, Respected &
                 Confident when handling important Documents & Paperwork.
