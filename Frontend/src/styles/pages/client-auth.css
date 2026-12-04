@@ -396,3 +396,73 @@
 .client-auth-page .client-auth-fallback a {
   color: #f7eaff;
 }
+
+/* Documents panel must stay readable on the dark portal card */
+.client-auth-page .client-documents {
+  border: 1px solid rgba(245, 211, 108, 0.4);
+  border-radius: 16px;
+  background: linear-gradient(
+    160deg,
+    rgba(11, 56, 60, 0.9),
+    rgba(43, 24, 76, 0.9)
+  );
+  color: #edf7f5;
+}
+
+.client-auth-page .client-documents h2 {
+  color: #fff;
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-weight: 800;
+}
+
+.client-auth-page .client-documents p,
+.client-auth-page .client-documents li,
+.client-auth-page .client-documents label {
+  color: #edf7f5;
+}
+
+.client-auth-page .client-documents-forms-hint {
+  color: #edf7f5;
+}
+
+.client-auth-page .client-documents-forms-hint a {
+  color: #f7eaff;
+  font-weight: 700;
+}
+
+.client-auth-page .client-documents input[type="file"] {
+  color: #edf7f5;
+}
+
+.client-auth-page .client-documents input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(245, 211, 108, 0.6);
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6e42a8, #4c287f);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.client-auth-page .client-documents-status--error {
+  color: #fecaca;
+}
+
+.client-auth-page .client-documents-status--success {
+  color: #bbf7d0;
+}
+
+/* Remaining portal text that was dark-on-dark or light-on-light */
+.client-auth-page .client-auth-card code {
+  color: #243331;
+}
+
+.client-auth-page .client-auth-fallback summary {
+  color: #f7eaff;
+}
+
+.client-auth-page .client-portal-birthday-status {
+  color: #bbf7d0;
+}

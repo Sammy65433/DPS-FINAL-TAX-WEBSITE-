@@ -39,6 +39,7 @@ Full-stack web application for DPS Professional Tax Services and DPS Realty. Pro
 - The office map below the contact form now sits in a branded frame: gold/teal/purple gradient border, dark teal-to-purple panel, lavender location icon, “Our Location / Visit DPS in Maplewood” serif title with a gold-to-purple bar, the street address, and a Get Directions button
 - The Contacts page Office Information card now includes a small glowing Google Map (“Find Us in Maplewood”) with a gold/purple glow frame and an Open in Google Maps link
 - Log In choice, client login, signup, and portal cards use the same opaque teal/purple branding: serif gold eyebrow and title with a gold-to-purple bar, lavender icons, Poppins labels, and gold-trimmed buttons; the Client Access and Staff Access cards have larger headings and clearer descriptions of what each portal does
+- Fixed the client portal “Your Documents” panel becoming unreadable (white text on its original white background): it now uses a dark branded panel with visible headings, hints, links, file names, status messages, and a styled file-picker button
 - Qwen is tried first because it is enabled for the current Groq project; GPT-OSS models remain fallbacks. A real Qwen response was verified, and the widget formats its bullets, numbered steps, bold text, and links correctly
 - Customer privacy guidance in chat: no SSNs, passwords, banking details, or documents
 - DPS branding (teal/purple/gold), responsive layouts, show-password auth controls
