@@ -29,8 +29,36 @@ test("booking, realty, documents, and pricing link to real DPS pages", () => {
     assert.match(getDpsInfoReply("How much does it cost?"), /\(\/pricing\)/);
 });
 
-function response() {
-    return {
+test("payments, deadlines, rescheduling, and checklists use verified DPS details", () => {
+    const payments = getDpsInfoReply("How do I pay with Zelle?");
+    assert.match(payments, /@DPSTax/);
+    assert.match(payments, /\$DPSTAX1811/);
+    assert.match(payments, /862-766-1725/);
+    assert.match(payments, /after confirming the exact amount/);
+
+    const deadlines = getDpsInfoReply("When is the tax deadline?");
+    assert.match(deadlines, /April 15, 2027/);
+    assert.match(deadlines, /March 15, 2027/);
+    assert.match(deadlines, /October 15, 2027/);
+    assert.match(deadlines, /more time to \*\*file\*\*, not to \*\*pay\*\*/);
+
+    const reschedule = getDpsInfoReply("I need to reschedule my appointment");
+    assert.match(reschedule, /Manage My Appointment/);
+    assert.match(reschedule, /7 days/);
+
+    const checklist = getDpsInfoReply("What should I bring to my tax appointment?");
+    assert.match(checklist, /photo ID/);
+    assert.match(checklist, /\(\/faq\)/);
+});
+
+test("service questions reach the right page instead of generic document help", () => {
+    assert.match(getDpsInfoReply("Do you notarize documents?"), /\(\/notary\)/);
+    assert.match(getDpsInfoReply("Can you translate my birth certificate?"), /\(\/translation\)/);
+    assert.match(getDpsInfoReply("Can I fax something?"), /\(\/copy-fax\)/);
+    assert.match(getDpsInfoReply("Where do I upload documents?"), /\(\/client-portal\)/);
+});
+
+function response() {    return {
         statusCode: 200,
         body: null,
         status(code) {

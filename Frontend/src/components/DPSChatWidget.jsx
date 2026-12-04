@@ -1,17 +1,38 @@
 import { useEffect, useRef, useState } from "react";
-import { FaRobot, FaPaperPlane, FaTimes, FaSpinner } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import {
+  FaRobot,
+  FaPaperPlane,
+  FaTimes,
+  FaSpinner,
+  FaCalendarCheck,
+  FaCreditCard,
+  FaFileAlt,
+  FaCloudUploadAlt,
+  FaPhoneAlt,
+} from "react-icons/fa";
 
 const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
 const STORAGE_KEY = "dps_chat_messages";
 const INITIAL_MESSAGE = {
   role: "assistant",
-  text: "Hi! I’m the **DPS Assistant**.\nI can help with:\n- Office hours and directions\n- Tax and real estate booking\n- Secure document uploads\n- Services and pricing\n\nWhat would you like to do?",
+  text: "Hi! I’m the **DPS Assistant**.\nI can help with:\n- Office hours, directions, and languages\n- Booking, rescheduling, and cancellations\n- Payments, pricing, and tax deadlines\n- Document checklists and secure uploads\n- Services and real estate\n\nWhat would you like to do?",
 };
 const QUICK_QUESTIONS = [
   "View office hours",
   "Book an appointment",
-  "Upload tax documents",
-  "Real estate services",
+  "Reschedule or cancel",
+  "Payment options",
+  "Tax deadlines",
+  "What should I bring?",
+];
+
+const QUICK_ACTIONS = [
+  { label: "Book", to: "/booking", Icon: FaCalendarCheck },
+  { label: "Pricing", to: "/pricing", Icon: FaCreditCard },
+  { label: "Checklist", to: "/faq", Icon: FaFileAlt },
+  { label: "Upload", to: "/client-portal", Icon: FaCloudUploadAlt },
+  { label: "Call", href: "tel:+19733272340", Icon: FaPhoneAlt },
 ];
 
 function readStoredMessages() {
@@ -196,7 +217,7 @@ export default function DPSChatWidget() {
             <FaRobot className="dps-chat-header-icon" aria-hidden="true" />
             <div className="dps-chat-header-text">
               <strong>DPS Assistant</strong>
-              <span>Hours, services, booking & documents</span>
+              <span>Hours, booking, payments, deadlines & documents</span>
             </div>
             <button
               type="button"
@@ -236,6 +257,27 @@ export default function DPSChatWidget() {
               </div>
             )}
             <div ref={messagesEndRef} />
+          </div>
+
+          <div className="dps-chat-actions" aria-label="Quick actions">
+            {QUICK_ACTIONS.map(({ label, to, href, Icon }) =>
+              to ? (
+                <Link
+                  key={label}
+                  to={to}
+                  className="dps-chat-action"
+                  onClick={() => setOpen(false)}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>{label}</span>
+                </Link>
+              ) : (
+                <a key={label} href={href} className="dps-chat-action">
+                  <Icon aria-hidden="true" />
+                  <span>{label}</span>
+                </a>
+              )
+            )}
           </div>
 
           <div className="dps-chat-suggestions" aria-label="Suggested questions">
