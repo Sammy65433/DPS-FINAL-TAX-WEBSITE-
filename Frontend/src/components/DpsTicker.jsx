@@ -126,12 +126,11 @@ export default function DpsTicker() {
         { Icon: null, text: `⏳ ${deadlineText}`, to: "/pricing", live: true },
     ];
 
-    // Repeat the DPS logo through the ticker so the brand stays visible.
-    const tickerSequence = TICKER_ITEMS.flatMap((item, index) => {
-        const entries = [{ type: "item", ...item }];
-        if (index % 2 === 1) entries.push({ type: "logo" });
-        return entries;
-    });
+    // Repeat the DPS logo between every ticker item so the brand stays visible.
+    const tickerSequence = TICKER_ITEMS.flatMap((item) => [
+        { type: "item", ...item },
+        { type: "logo" },
+    ]);
 
     return (
         <div className="dps-ticker" aria-label="DPS highlights ticker">

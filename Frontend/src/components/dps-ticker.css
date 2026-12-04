@@ -9,7 +9,7 @@
 .dps-ticker__track {
     display: flex;
     width: max-content;
-    animation: dps-ticker-scroll 46s linear infinite;
+    animation: dps-ticker-scroll 60s linear infinite;
 }
 
 .dps-ticker__track:hover,
