@@ -224,13 +224,17 @@
 }
 
 /* Footer design system: serif brand headings, gold/lavender accents, section bars */
-.translation-hero-card {
-  border-color: rgba(245, 211, 108, 0.35);
+.translation-page-section {
+  padding: 4.5rem 0;
+}
+
+.translation-page .translation-hero-card {
+  border-color: rgba(245, 211, 108, 0.45);
   background: linear-gradient(
     120deg,
-    rgba(15, 92, 84, 0.34),
-    rgba(36, 91, 104, 0.26) 52%,
-    rgba(76, 40, 127, 0.34)
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
   );
   border-radius: 22px;
 }
@@ -297,13 +301,13 @@
   border-color: rgba(245, 211, 108, 0.4);
 }
 
-.translation-content-card {
-  border: 1px solid rgba(245, 211, 108, 0.32);
+.translation-page .translation-content-card {
+  border: 1px solid rgba(245, 211, 108, 0.4);
   border-radius: 18px;
   background: linear-gradient(
     160deg,
-    rgba(255, 255, 255, 0.14),
-    rgba(76, 40, 127, 0.22)
+    rgba(11, 56, 60, 0.94),
+    rgba(43, 24, 76, 0.94)
   );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -351,17 +355,17 @@
   filter: drop-shadow(0 1px 2px rgba(8, 32, 38, 0.3));
 }
 
-.translation-cta {
+.translation-page .translation-cta {
   max-width: 900px;
-  margin: 1.5rem auto;
+  margin: 1.5rem auto 0;
   padding: 2rem 1rem;
-  border: 1px solid rgba(245, 211, 108, 0.4);
+  border: 1px solid rgba(245, 211, 108, 0.45);
   border-radius: 18px;
   background: linear-gradient(
     120deg,
-    rgba(15, 92, 84, 0.36),
-    rgba(36, 91, 104, 0.26) 52%,
-    rgba(76, 40, 127, 0.36)
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
   );
   box-shadow: 0 16px 35px rgba(18, 27, 39, 0.16);
   text-align: center;

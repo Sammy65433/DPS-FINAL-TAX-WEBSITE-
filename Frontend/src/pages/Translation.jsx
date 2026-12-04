@@ -148,26 +148,25 @@ function Translation() {
               </p>
             </div>
           </div>
+          <div className="translation-cta">
+            <h2>Ready to Get Started?</h2>
+            <p>
+              Review pricing, book a translation appointment, or contact our team.
+            </p>
+            <div className="translation-cta-actions">
+              <Link to="/pricing" className="pricing-button pricing-button-outline">
+                View Pricing
+              </Link>
+              <Link to="/booking" state={{ service: "Translation" }} className="pricing-button">
+                <FaCalendarCheck aria-hidden="true" /> Book Appointment
+              </Link>
+              <Link to="/contact" className="pricing-button pricing-button-outline">
+                <FaEnvelope aria-hidden="true" /> Contact Us
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
-
-      <div className="translation-cta">
-        <h2>Ready to Get Started?</h2>
-        <p>
-          Review pricing, book a translation appointment, or contact our team.
-        </p>
-        <div className="translation-cta-actions">
-          <Link to="/pricing" className="pricing-button pricing-button-outline">
-            View Pricing
-          </Link>
-          <Link to="/booking" state={{ service: "Translation" }} className="pricing-button">
-            <FaCalendarCheck aria-hidden="true" /> Book Appointment
-          </Link>
-          <Link to="/contact" className="pricing-button pricing-button-outline">
-            <FaEnvelope aria-hidden="true" /> Contact Us
-          </Link>
-        </div>
-      </div>
 
       <Languages />
     </Layout>
