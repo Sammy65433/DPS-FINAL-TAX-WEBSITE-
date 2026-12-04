@@ -16,13 +16,13 @@ const pricingGroups = [
         items: [
             {
                 name: "Form 1040",
-                detail: "Includes state return",
+                detail: "Includes State Return",
                 image: "/tax-desktop.jpg",
                 bookService: "Personal Tax Preparation",
             },
             {
                 name: "Form 1040 with Schedule A",
-                detail: "Includes state return",
+                detail: "Includes State Return",
                 image: "/pricing-page-taxes-w4.jpg",
                 bookService: "Personal Tax Preparation",
             },
@@ -34,13 +34,13 @@ const pricingGroups = [
             },
             {
                 name: "Schedule D",
-                detail: "Capital gains and losses",
+                detail: "Capital Gains & Losses",
                 image: "/pricing-page-taxes-w7.jpg",
                 bookService: "Personal Tax Preparation",
             },
             {
                 name: "Schedule E",
-                detail: "Supplemental income and losses",
+                detail: "Supplemental Income & Losses",
                 image: "/tax-desktop.jpg",
                 bookService: "Personal Tax Preparation",
             },
@@ -52,13 +52,13 @@ const pricingGroups = [
         items: [
             {
                 name: "Single-Member LLC",
-                detail: "Does not include individual tax returns",
+                detail: "Does Not Include Individual Tax Returns",
                 image: "/corp-busness2.jpg",
                 bookService: "Business Tax Preparation",
             },
             {
                 name: "Partnerships & S Corporations",
-                detail: "Includes required entity filings",
+                detail: "Includes Required Entity Filings",
                 image: "/corp-busness1.jpg",
                 bookService: "S Corporation",
             },
@@ -70,31 +70,31 @@ const pricingGroups = [
         items: [
             {
                 name: "Tax Consultation",
-                detail: "Discuss your tax questions and next steps.",
+                detail: "Discuss Your Tax Questions & Next Steps.",
                 image: "/tax-desktop.jpg",
                 bookService: "Tax Consultation",
             },
             {
                 name: "Translation",
-                detail: "Discuss translation needs for your documents.",
+                detail: "Discuss Translation Needs For Your Documents.",
                 image: "/transla1.jpg",
                 bookService: "Translation",
             },
             {
                 name: "Form Preparation Support",
-                detail: "Get help organizing forms using information you provide.",
+                detail: "Get Help Organizing Forms Using Information You Provide.",
                 image: "/transla2.jpg",
                 bookService: "Form Preparation Support",
             },
             {
                 name: "Copy & Fax",
-                detail: "Make copies or send documents by fax.",
+                detail: "Make Copies or Send Documents By Fax.",
                 image: "/copy2.jpg",
                 bookService: "Copy & Fax",
             },
             {
                 name: "Business Services",
-                detail: "Discuss your small-business service needs.",
+                detail: "Discuss Your Small-Business Service Needs.",
                 image: "/pro2.jpg",
                 bookService: "Business Services",
             },
@@ -106,13 +106,13 @@ const pricingGroups = [
         items: [
             {
                 name: "Notary Public",
-                detail: "Per notarization",
+                detail: "Per Notarization",
                 image: "/notary-2.jpg",
                 bookService: "Notary Public",
             },
             {
                 name: "Mobile Notary Services",
-                detail: "Mileage and travel fees are additional.",
+                detail: "Mileage and Travel Fees are Additional.",
                 image: "/notaary4.jpg",
                 bookService: "Mobile Notary Public",
             },
@@ -130,9 +130,9 @@ function PaymentsPage() {
                         <p className="eyebrow">DPS Professional Tax Services</p>
                         <h1>PRICING</h1>
                         <p>
-                            Tax Preparation Fees Vary Based on the Complexity of your
-                            Filing and where you are located — Pricing is set by City
-                            & State. Confirm Your Exact Total with Our Office Before
+                            Tax Preparation Fees Vary Based on the Complexity of Your
+                            Filing & Where You are Located — Pricing is Set by City
+                            & State. Confirm Your Exact Total With Our Office Before
                             Making a Payment.
                         </p>
                     </div>
