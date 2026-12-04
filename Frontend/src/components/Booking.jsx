@@ -7,6 +7,8 @@ import {
   FaClock,
   FaCloudUploadAlt,
   FaExternalLinkAlt,
+  FaHome,
+  FaListAlt,
   FaPhoneAlt,
   FaShieldAlt,
 } from "react-icons/fa";
@@ -607,7 +609,9 @@ function Booking() {
         </div>
 
         <div className="booking-service-list">
-          <h3>Our Services</h3>
+          <h3>
+            <FaListAlt aria-hidden="true" /> Our Services
+          </h3>
           <div className="booking-service-grid">
             {SERVICES.map((service) => (
               <article
@@ -641,7 +645,9 @@ function Booking() {
             ))}
           </div>
 
-          <h3 id="real-estate-services" className="booking-realty-heading">Real Estate — DPS Realty</h3>
+          <h3 id="real-estate-services" className="booking-realty-heading">
+            <FaHome aria-hidden="true" /> Real Estate — DPS Realty
+          </h3>
           <div className="booking-service-grid">
             {REALTY_SERVICES.map((service) => (
               <article

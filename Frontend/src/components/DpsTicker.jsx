@@ -126,6 +126,13 @@ export default function DpsTicker() {
         { Icon: null, text: `⏳ ${deadlineText}`, to: "/pricing", live: true },
     ];
 
+    // Repeat the DPS logo through the ticker so the brand stays visible.
+    const tickerSequence = TICKER_ITEMS.flatMap((item, index) => {
+        const entries = [{ type: "item", ...item }];
+        if (index % 2 === 1) entries.push({ type: "logo" });
+        return entries;
+    });
+
     return (
         <div className="dps-ticker" aria-label="DPS highlights ticker">
             <div className="dps-ticker__track">
@@ -144,16 +151,27 @@ export default function DpsTicker() {
                                 <span>{text}</span>
                             </Link>
                         ))}
-                        {TICKER_ITEMS.map(({ Icon, text, to }) => (
-                            <Link
-                                key={text}
-                                to={to}
-                                className="dps-ticker__item"
-                            >
-                                <Icon aria-hidden="true" />
-                                <span>{text}</span>
-                            </Link>
-                        ))}
+                        {tickerSequence.map((entry, idx) =>
+                            entry.type === "logo" ? (
+                                <Link
+                                    key={`logo-${idx}-${dup}`}
+                                    to="/"
+                                    className="dps-ticker__logo"
+                                    aria-label="DPS Professional Tax Services home"
+                                >
+                                    <img src="/DPS-LOGO1.png" alt="" />
+                                </Link>
+                            ) : (
+                                <Link
+                                    key={`${entry.text}-${idx}-${dup}`}
+                                    to={entry.to}
+                                    className="dps-ticker__item"
+                                >
+                                    <entry.Icon aria-hidden="true" />
+                                    <span>{entry.text}</span>
+                                </Link>
+                            )
+                        )}
                     </div>
                 ))}
             </div>

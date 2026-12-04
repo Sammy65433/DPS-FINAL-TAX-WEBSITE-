@@ -116,12 +116,13 @@ function Services() {
 
         <div className="services-contact">
           <div>
-            <h2>Contact Us</h2>
+            <h2>
+              <FaEnvelope aria-hidden="true" /> Contact Us
+            </h2>
             <p>Not sure which service fits your needs? Reach out to our team.</p>
           </div>
           <Link to="/contact" className="services-contact-button">
-            <FaEnvelope aria-hidden="true" />
-            Contact DPS
+            Contact DPS <FaArrowRight aria-hidden="true" />
           </Link>
         </div>
       </div>

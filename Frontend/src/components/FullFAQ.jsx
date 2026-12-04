@@ -2,11 +2,20 @@ import { Link } from "react-router-dom";
 import {
   FaCalendarAlt,
   FaCalendarCheck,
+  FaCalendarPlus,
+  FaClipboardList,
+  FaCloudUploadAlt,
   FaDownload,
+  FaEnvelope,
   FaExternalLinkAlt,
   FaFileAlt,
+  FaGlobe,
   FaLanguage,
+  FaMoneyCheckAlt,
   FaPhoneAlt,
+  FaQuestionCircle,
+  FaSearchDollar,
+  FaSyncAlt,
 } from "react-icons/fa";
 
 const questions = [
@@ -29,27 +38,36 @@ const questions = [
     image: "/language1.jpg",
     title: "Do you offer help in multiple languages?",
     answer:
-      "Ask our team about support in English, Kreyòl, French, and Spanish when scheduling your appointment.",
+      "Ask our team about support in English, Kreyòl, French, and Spanish when scheduling your appointment. The website also has a translation menu for these languages.",
+  },
+  {
+    icon: FaSyncAlt,
+    image: "/tax-prep-people.jpg",
+    title: "How do I reschedule or cancel my appointment?",
+    answer:
+      "Use the private “Manage My Appointment” link in your confirmation email to review, reschedule, or cancel. You can also call (973) 327-2340 for help.",
+  },
+  {
+    icon: FaCloudUploadAlt,
+    image: "/tax-prep-hands.jpg",
+    title: "Where do I upload my tax documents?",
+    answer:
+      "Use the secure CCH iFirm client portal linked from the Book Appointment page. Please do not email completed forms or send sensitive documents through the public contact form.",
+  },
+  {
+    icon: FaCalendarPlus,
+    image: "/officelocation-1.jpg",
+    title: "How do I book an appointment?",
+    answer:
+      "Book online any time from the Book Appointment page and choose tax or realty service. After booking, you’ll receive a confirmation email with a private link to manage your appointment.",
   },
 ];
 
 const deadlineYears = [
   {
-    year: "2026",
-    taxYear: "2025",
-    dates: [
-      { title: "Individual filing", date: "April 15, 2026" },
-      { title: "S Corporation", date: "March 16, 2026" },
-      {
-        title: "Partnerships and multi-member LLCs taxed as partnerships",
-        date: "March 16, 2026",
-      },
-      { title: "Individual extension to file", date: "October 15, 2026" },
-    ],
-  },
-  {
     year: "2027",
     taxYear: "2026",
+    status: "Upcoming filing season",
     dates: [
       { title: "Individual filing", date: "April 15, 2027" },
       { title: "S Corporation", date: "March 15, 2027" },
@@ -58,6 +76,20 @@ const deadlineYears = [
         date: "March 15, 2027",
       },
       { title: "Individual extension to file", date: "October 15, 2027" },
+    ],
+  },
+  {
+    year: "2026",
+    taxYear: "2025",
+    status: "Previous filing season",
+    dates: [
+      { title: "Individual filing", date: "April 15, 2026" },
+      { title: "S Corporation", date: "March 16, 2026" },
+      {
+        title: "Partnerships and multi-member LLCs taxed as partnerships",
+        date: "March 16, 2026",
+      },
+      { title: "Individual extension to file", date: "October 15, 2026" },
     ],
   },
 ];
@@ -77,6 +109,18 @@ const documents = [
   },
   { form: "1099-DIV", description: "Dividends and Distributions" },
   { form: "1099-INT", description: "Interest Income" },
+  {
+    form: "1099-K",
+    description: "Payment card and third-party network payments",
+  },
+  {
+    form: "1099-DA",
+    description: "Digital asset proceeds reported to the IRS",
+  },
+  {
+    form: "1099-G",
+    description: "Government payments such as unemployment or refunds",
+  },
   { form: "1099-R", description: "Retirement plan and annuity distributions" },
   { form: "1099-S", description: "Proceeds from Real Estate Transactions" },
   { form: "SSA-1099", description: "Social Security Benefit Statement" },
@@ -105,16 +149,19 @@ const intakeForms = [
 
 const resources = [
   {
+    icon: FaSearchDollar,
     title: "Check Your Refund",
-    text: "View your federal refund status using the IRS’s official tool.",
+    text: "View your federal refund status using the IRS’s official “Where’s My Refund?” tool.",
     href: "https://www.irs.gov/refunds",
   },
   {
+    icon: FaMoneyCheckAlt,
     title: "Make an IRS Payment",
-    text: "Review secure federal tax payment options.",
+    text: "Review secure federal tax payment options, including IRS Direct Pay.",
     href: "https://www.irs.gov/payments",
   },
   {
+    icon: FaFileAlt,
     title: "Get a Tax Transcript",
     text: "Request your tax records directly from the IRS.",
     href: "https://www.irs.gov/individuals/get-transcript",
@@ -135,7 +182,9 @@ function FullFAQ() {
         </div>
 
         <section className="faq-page-group" aria-labelledby="faq-visit-title">
-          <h2 id="faq-visit-title">Plan Your Visit</h2>
+          <h2 id="faq-visit-title">
+            <FaClipboardList aria-hidden="true" /> Plan Your Visit
+          </h2>
           <div className="faq-page-grid">
             {questions.map(({ icon: Icon, image, title, answer }) => (
               <article className="faq-page-card" key={title}>
@@ -163,11 +212,12 @@ function FullFAQ() {
               <h2 id="faq-dates-title">
                 <FaCalendarAlt aria-hidden="true" /> Tax Deadlines
               </h2>
-              {deadlineYears.map(({ year, taxYear, dates }) => (
+              {deadlineYears.map(({ year, taxYear, status, dates }) => (
                 <div className="faq-deadline-year" key={year}>
                   <h3>
                     {year} deadlines{" "}
                     <span>for {taxYear} calendar-year returns</span>
+                    <span className="faq-deadline-status">{status}</span>
                   </h3>
                   <dl className="faq-info-list">
                     {dates.map(({ title, date }) => (
@@ -268,9 +318,11 @@ function FullFAQ() {
           className="faq-page-group"
           aria-labelledby="faq-resources-title"
         >
-          <h2 id="faq-resources-title">Helpful Resources</h2>
+          <h2 id="faq-resources-title">
+            <FaGlobe aria-hidden="true" /> Helpful Resources
+          </h2>
           <div className="faq-resource-grid">
-            {resources.map(({ title, text, href }) => (
+            {resources.map(({ icon: Icon, title, text, href }) => (
               <a
                 href={href}
                 target="_blank"
@@ -278,6 +330,9 @@ function FullFAQ() {
                 className="faq-resource-card"
                 key={title}
               >
+                <span className="faq-resource-icon">
+                  <Icon aria-hidden="true" />
+                </span>
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <span>
@@ -290,15 +345,21 @@ function FullFAQ() {
 
         <div className="faq-page-contact">
           <div>
-            <h2>Have another question?</h2>
+            <h2>
+              <FaQuestionCircle aria-hidden="true" /> Have another question?
+            </h2>
             <p>Contact DPS or book a time to discuss your specific needs.</p>
           </div>
           <div className="faq-page-actions">
-            <Link to="/contact">Contact Us</Link>
+            <Link to="/contact">
+              <FaEnvelope aria-hidden="true" /> Contact Us
+            </Link>
             <a href="tel:+19733272340">
               <FaPhoneAlt aria-hidden="true" /> Call the Office
             </a>
-            <Link to="/booking">Book Now</Link>
+            <Link to="/booking">
+              <FaCalendarPlus aria-hidden="true" /> Book Now
+            </Link>
           </div>
         </div>
       </div>
