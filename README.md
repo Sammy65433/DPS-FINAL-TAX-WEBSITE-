@@ -50,6 +50,7 @@ Full-stack web application for DPS Professional Tax Services and DPS Realty. Pro
 - Services and Book Appointment pages now share that same serif/gold/lavender styling, section bars, gradient service cards, and gold-trimmed buttons
 - Notary Public, Translation, Form Preparation Support, Copy & Fax, Other Services, Business Services, and the Real Estate intro/booking panels use the same design system: serif gold eyebrow, gradient hero with a gold-to-purple title bar, Poppins card headings, lavender icons, and gold-trimmed CTA panels
 - Translation page cards now use more opaque teal/purple panels for readability, and the “Ready to Get Started?” CTA sits inside the page section so there is no white gap between the content and the CTA
+- The Tax Preparation hero now matches the Translation hero: the same opaque teal/purple panel, 22px rounded corners, 980px width, and a serif gold intro paragraph at the same size
 - Contact page tax-season hours now match the published schedule (Mon–Fri 9 AM–9 PM, Sat 10 AM–7 PM)
 
 ### Booking

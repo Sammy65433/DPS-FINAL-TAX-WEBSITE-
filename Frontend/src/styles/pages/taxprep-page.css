@@ -27,16 +27,17 @@
 }
 
 .taxprep-hero-card {
-  max-width: 900px;
+  max-width: 980px;
   margin: 0 auto 2rem;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-color: rgba(245, 211, 108, 0.35);
+  padding: 2.5rem 2rem;
+  border-color: rgba(245, 211, 108, 0.45);
   background: linear-gradient(
     120deg,
-    rgba(15, 92, 84, 0.34),
-    rgba(36, 91, 104, 0.26) 52%,
-    rgba(76, 40, 127, 0.34)
+    rgba(10, 62, 60, 0.94),
+    rgba(28, 74, 88, 0.92) 52%,
+    rgba(48, 25, 86, 0.94)
   );
+  border-radius: 22px;
   text-align: center;
 }
 
@@ -87,8 +88,11 @@
 .taxprep-hero-card > p:not(.eyebrow) {
   max-width: 760px;
   margin: 0 auto;
-  color: #edf7f5;
-  line-height: 1.75;
+  color: #f5e7c0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.8;
+  text-shadow: 0 2px 8px rgba(8, 32, 38, 0.3);
 }
 
 .taxprep-hero-badges {
