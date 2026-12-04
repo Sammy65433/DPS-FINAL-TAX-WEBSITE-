@@ -48,6 +48,7 @@ Full-stack web application for DPS Professional Tax Services and DPS Realty. Pro
 - The hero “19+ Years Serving Maplewood, NJ” badge is slightly larger, and the “IRS e-file Authorized” badge now has a larger serif label on a purple gradient highlight with a gold award icon
 - The homepage stats strip uses brand colors: gold/teal/lavender icon badges, a gold-to-purple top accent bar on every card, gold numbers, and lavender labels
 - The DPS ticker text is larger and the DPS logo now appears between every ticker item as a gold-ringed badge
+- Ticker performance: the logo/item sequence is built once at module load, the static links are memoized so the 30-second clock update only re-renders the two live items, and the track uses `will-change: transform` for GPU-friendly scrolling (no Rust/WASM needed for a CSS marquee)
 - What to Bring & FAQ page follows the same footer design system: serif gold eyebrow, gradient hero, Poppins section headings with lavender icons and gold-to-purple bars, gradient intake-form buttons, and lavender IRS resource icons
 - FAQ content updates: the upcoming 2027 filing season (2026 returns) is listed first with season labels, plus new questions about booking, rescheduling/cancelling through the confirmation-email link, and secure document upload; the checklist adds 1099-K, 1099-DA, and 1099-G
 - Services and Book Appointment pages now share that same serif/gold/lavender styling, section bars, gradient service cards, and gold-trimmed buttons

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
     FaCalendarCheck,
@@ -18,6 +18,39 @@ const TICKER_ITEMS = [
     { Icon: FaHome, text: "Buying, Selling & Rentals — DPS Realty", to: "/real-estate-booking" },
     { Icon: FaCloudUploadAlt, text: "Client Portal — Upload & Track your Documents", to: "/client-login" },
 ];
+
+// Repeat the DPS logo between every ticker item so the brand stays visible.
+// Built once at module load instead of on every render.
+const TICKER_SEQUENCE = TICKER_ITEMS.flatMap((item) => [
+    { type: "item", ...item },
+    { type: "logo" },
+]);
+
+// Static links are memoized so the 30-second clock/status update only
+// re-renders the two live items, not the logo and service links.
+const TickerStaticItems = memo(function TickerStaticItems({ dup }) {
+    return TICKER_SEQUENCE.map((entry, idx) =>
+        entry.type === "logo" ? (
+            <Link
+                key={`logo-${idx}-${dup}`}
+                to="/"
+                className="dps-ticker__logo"
+                aria-label="DPS Professional Tax Services home"
+            >
+                <img src="/DPS-LOGO1.png" alt="" />
+            </Link>
+        ) : (
+            <Link
+                key={`${entry.text}-${idx}-${dup}`}
+                to={entry.to}
+                className="dps-ticker__item"
+            >
+                <entry.Icon aria-hidden="true" />
+                <span>{entry.text}</span>
+            </Link>
+        )
+    );
+});
 
 // Federal / estimated-tax deadlines (month, day) — ET dates, label shown in the ticker.
 const TAX_DEADLINES = [
@@ -126,12 +159,6 @@ export default function DpsTicker() {
         { Icon: null, text: `⏳ ${deadlineText}`, to: "/pricing", live: true },
     ];
 
-    // Repeat the DPS logo between every ticker item so the brand stays visible.
-    const tickerSequence = TICKER_ITEMS.flatMap((item) => [
-        { type: "item", ...item },
-        { type: "logo" },
-    ]);
-
     return (
         <div className="dps-ticker" aria-label="DPS highlights ticker">
             <div className="dps-ticker__track">
@@ -150,27 +177,7 @@ export default function DpsTicker() {
                                 <span>{text}</span>
                             </Link>
                         ))}
-                        {tickerSequence.map((entry, idx) =>
-                            entry.type === "logo" ? (
-                                <Link
-                                    key={`logo-${idx}-${dup}`}
-                                    to="/"
-                                    className="dps-ticker__logo"
-                                    aria-label="DPS Professional Tax Services home"
-                                >
-                                    <img src="/DPS-LOGO1.png" alt="" />
-                                </Link>
-                            ) : (
-                                <Link
-                                    key={`${entry.text}-${idx}-${dup}`}
-                                    to={entry.to}
-                                    className="dps-ticker__item"
-                                >
-                                    <entry.Icon aria-hidden="true" />
-                                    <span>{entry.text}</span>
-                                </Link>
-                            )
-                        )}
+                        <TickerStaticItems dup={dup} />
                     </div>
                 ))}
             </div>

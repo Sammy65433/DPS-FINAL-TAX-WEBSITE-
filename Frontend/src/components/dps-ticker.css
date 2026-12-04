@@ -9,6 +9,7 @@
 .dps-ticker__track {
     display: flex;
     width: max-content;
+    will-change: transform;
     animation: dps-ticker-scroll 60s linear infinite;
 }
 
