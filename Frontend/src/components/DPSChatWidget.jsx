@@ -31,7 +31,7 @@ function readStoredMessages() {
 }
 
 function renderInline(text) {
-  const tokens = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\((?:\/[^)\s]*|https:\/\/[^)\s]+|tel:[^)\s]+|mailto:[^)\s]+\))/g);
+  const tokens = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\((?:https?:\/\/|tel:|mailto:|\/)[^)\s]+\))/g);
 
   return tokens.map((token, index) => {
     if (token.startsWith("**") && token.endsWith("**")) {
