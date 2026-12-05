@@ -20,8 +20,8 @@ const TICKER_ITEMS = [
         external: true,
     },
     { Icon: FaCalendarCheck, text: "Book Your Appointment Online", to: "/booking", hot: true },
-    { Icon: FaBriefcase, text: "Explore Our Full Range of Services", to: "/services" },
-    { Icon: FaBookOpen, text: "Resources for Clients", to: "/faq" },
+    { Icon: FaBriefcase, text: "Explore Our Full Range of Services", to: "/services", hot: true },
+    { Icon: FaBookOpen, text: "Resources for Clients", to: "/faq", hot: true },
 ];
 
 // Repeat the DPS logo between every ticker item so the brand stays visible.
@@ -194,6 +194,7 @@ export default function DpsTicker() {
                                 to={to}
                                 className="dps-ticker__item dps-ticker__item--live"
                             >
+                                <img src="/DPS-LOGO1.png" alt="" className="dps-ticker__mini-logo" />
                                 {dot !== undefined && (
                                     <span
                                         className={`dps-ticker__dot${dotClass ? ` ${dotClass}` : ""}`}
