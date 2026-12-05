@@ -8,6 +8,7 @@ import {
   FaPhoneAlt,
   FaArrowCircleRight,
   FaStar,
+  FaMapMarkedAlt,
 } from "react-icons/fa";
 const heroPhotos = [
   { src: "/trusted-com1.jpg", alt: "Client support" },
@@ -53,6 +54,7 @@ function Hero() {
             Individuals, Families & Small Businesses — Serving Clients
             Across All 50 States, From Our Home In Maplewood, NJ to
             Wherever You Are.
+            <FaMapMarkedAlt className="lead-pin" aria-hidden="true" />
           </p>
           <Link
             to="/taxpayer-resources"

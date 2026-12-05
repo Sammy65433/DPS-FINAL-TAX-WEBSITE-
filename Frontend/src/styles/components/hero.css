@@ -99,6 +99,14 @@
   text-shadow: 0 2px 8px rgba(8, 32, 38, 0.3);
 }
 
+.hero p.lead .lead-pin {
+  margin-left: 0.45rem;
+  color: #f5d36c;
+  font-size: 0.85em;
+  vertical-align: baseline;
+  filter: drop-shadow(0 1px 3px rgba(8, 32, 38, 0.35));
+}
+
 .irs-note {
   display: inline-flex;
   align-items: center;
