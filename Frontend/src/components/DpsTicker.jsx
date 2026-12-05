@@ -1,10 +1,10 @@
 import { memo, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
+    FaAward,
     FaCalendarCheck,
     FaCloudUploadAlt,
-    FaFileInvoiceDollar,
-    FaHome,
+    FaHourglassHalf,
     FaMapMarkerAlt,
     FaPhoneAlt,
 } from "react-icons/fa";
@@ -14,8 +14,6 @@ const TICKER_ITEMS = [
     { Icon: FaPhoneAlt, text: "Call DPS · (973) 327-2340", to: "/contact" },
     { Icon: FaMapMarkerAlt, text: "1811 Springfield Ave, Maplewood, NJ 07040", to: "/contact" },
     { Icon: FaCalendarCheck, text: "Book Your Appointment Online", to: "/booking" },
-    { Icon: FaFileInvoiceDollar, text: "Pricing Varies By City & State", to: "/pricing" },
-    { Icon: FaHome, text: "Buying, Selling & Rentals — DPS Realty", to: "/real-estate-booking" },
     { Icon: FaCloudUploadAlt, text: "Client Portal — Upload & Track your Documents", to: "/client-login" },
 ];
 
@@ -111,8 +109,7 @@ function statusText(now) {
     const saturdayClose = taxSeason ? 19 : null; // Sat 7 PM tax season
 
     if (isSunday) {
-        const monOpen = taxSeason ? 9 : 10;
-        return `Closed Today · Opens Mon ${monOpen} AM ET`;
+        return "Sun By Appointment Only · Call (973) 327-2340";
     }
 
     if (isSaturday && !taxSeason) {
@@ -154,9 +151,16 @@ export default function DpsTicker() {
     const deadline = nextDeadline(now);
     const deadlineText = `${deadline.diffDays} Days Until ${deadline.label}`;
 
+    const isOpen = status.startsWith("Open Now");
+    const isByAppt = status.includes("By Appointment");
+    const isSundayAppt = status.startsWith("Sun By Appointment");
+    const dotColor = isOpen ? "#4ade80" : isSundayAppt ? null : isByAppt ? "#f5d36c" : "#f87171";
+
     const liveItems = [
-        { Icon: null, text: `🟢 ${status}`, to: "/contact", live: true },
-        { Icon: null, text: `⏳ ${deadlineText}`, to: "/pricing", live: true },
+        { dot: dotColor, dotClass: isSundayAppt ? "dps-ticker__dot--sun" : "", text: status, to: "/contact", live: true },
+        { Icon: FaCalendarCheck, text: "Book Your Appointment Online", to: "/booking", live: true },
+        { Icon: FaHourglassHalf, text: deadlineText, to: "/pricing", live: true },
+        { Icon: FaAward, text: "IRS e-file Authorized", to: "/taxpayer-resources", live: true },
     ];
 
     return (
@@ -168,12 +172,20 @@ export default function DpsTicker() {
                         className="dps-ticker__group"
                         aria-hidden={dup === 1}
                     >
-                        {liveItems.map(({ text, to }, idx) => (
+                        {liveItems.map(({ dot, dotClass, Icon, text, to }, idx) => (
                             <Link
                                 key={`live-${idx}-${dup}`}
                                 to={to}
                                 className="dps-ticker__item dps-ticker__item--live"
                             >
+                                {dot !== undefined && (
+                                    <span
+                                        className={`dps-ticker__dot${dotClass ? ` ${dotClass}` : ""}`}
+                                        style={dot ? { "--dot-color": dot } : undefined}
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {Icon && <Icon aria-hidden="true" />}
                                 <span>{text}</span>
                             </Link>
                         ))}
