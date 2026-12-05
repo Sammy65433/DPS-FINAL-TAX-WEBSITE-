@@ -48,9 +48,11 @@ function Hero() {
           </Link>
           <h1>DPS Professional Tax Services & Realty Management</h1>
           <p className="lead">
-            For Over 19 years, DPS has provided Tax Preparation and Essential
-            Business Services to Individuals, Families, & Small Businesses
-            throughout New Jersey and the Tri-State area.
+            For Over 19 Years, DPS Professional Tax Services Has Delivered
+            Expert Tax Preparation And Essential Business Services To
+            Individuals, Families, And Small Businesses — Serving Clients
+            Across All 50 States, From Our Home In Maplewood, NJ To
+            Wherever You Are.
           </p>
           <Link
             to="/taxpayer-resources"
