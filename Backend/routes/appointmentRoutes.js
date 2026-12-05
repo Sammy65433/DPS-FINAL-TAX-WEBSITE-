@@ -1,6 +1,7 @@
 import express from "express";
 
 import { requireStaff } from "../middleware/requireStaff.js";
+import { createRateLimiter } from "../middleware/rateLimit.js";
 import {
   archiveAppointment,
   cancelAppointment,
@@ -9,6 +10,7 @@ import {
   createBlockedAppointment,
   createStaffAppointment,
   deleteAppointment,
+  getAppointment,
   getAppointments,
   getAvailability,
   getStaffAvailability,
@@ -25,12 +27,18 @@ import {
 
 const router = express.Router();
 
+const publicBookingLimiter = createRateLimiter({
+    windowMs: 60 * 60 * 1000,
+    max: 20,
+    message: "Too many booking attempts. Please try again later.",
+});
+
 // Staff appointment list
 router.get("/", requireStaff, getAppointments);
 
 // Public booking
 router.get("/availability", getAvailability);
-router.post("/", createAppointment);
+router.post("/", publicBookingLimiter, createAppointment);
 
 router.get("/manage", getManagedAppointment);
 router.get("/manage/availability", getManagedAvailability);
@@ -47,5 +55,6 @@ router.patch("/:id/archive", requireStaff, archiveAppointment);
 router.patch("/:id", requireStaff, updateAppointment);
 router.patch("/:id/clear-message", requireStaff, clearAppointmentMessage);
 router.delete("/:id", requireStaff, deleteAppointment);
+router.get("/:id", requireStaff, getAppointment);
 
 export default router;

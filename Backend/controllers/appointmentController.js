@@ -76,6 +76,25 @@ export async function getAvailability(req, res) {
   }
 }
 
+export async function getAppointment(req, res) {
+  try {
+    const { data: appointment, error } = await getAppointmentByIdService(req.params.id);
+
+    if (error) {
+      return res.status(500).json({ message: error.message });
+    }
+
+    if (!appointment) {
+      return res.status(404).json({ message: "Appointment not found." });
+    }
+
+    return res.json(safeAppointment(appointment));
+  } catch (error) {
+    console.error("Error fetching appointment:", error);
+    return res.status(500).json({ message: "Error fetching appointment." });
+  }
+}
+
 export async function getAppointments(req, res) {
   try {
     const { data, error } = await getAppointmentsService();

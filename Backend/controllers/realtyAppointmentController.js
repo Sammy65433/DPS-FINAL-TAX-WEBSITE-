@@ -61,6 +61,26 @@ function isSameAppointment(item, id) {
     return String(item?.id ?? item?._id ?? "") === String(id);
 }
 
+export async function getRealtyAppointment(req, res) {
+    try {
+        const { data: appointment, error } =
+            await getRealtyAppointmentByIdService(req.params.id);
+
+        if (error) {
+            return res.status(500).json({ message: error.message });
+        }
+
+        if (!appointment) {
+            return res.status(404).json({ message: "Realty request not found." });
+        }
+
+        res.json(appointment);
+    } catch (error) {
+        console.error("Error fetching realty appointment:", error);
+        res.status(500).json({ message: "Error fetching realty appointment." });
+    }
+}
+
 export async function getRealtyAppointments(req, res) {
     try {
         const { data, error } = await getRealtyAppointmentsService();
