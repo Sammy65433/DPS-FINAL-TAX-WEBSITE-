@@ -1,7 +1,6 @@
 import { memo, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-    FaAward,
     FaCalendarCheck,
     FaCloudUploadAlt,
     FaHourglassHalf,
@@ -11,9 +10,15 @@ import {
 import "./dps-ticker.css";
 
 const TICKER_ITEMS = [
-    { Icon: FaPhoneAlt, text: "Call DPS · (973) 327-2340", to: "/contact" },
-    { Icon: FaMapMarkerAlt, text: "1811 Springfield Ave, Maplewood, NJ 07040", to: "/contact" },
-    { Icon: FaCalendarCheck, text: "Book Your Appointment Online", to: "/booking" },
+    { Icon: FaPhoneAlt, text: "Call DPS · (973) 327-2340", to: "tel:+19733272340", hot: true, external: true },
+    {
+        Icon: FaMapMarkerAlt,
+        text: "1811 Springfield Ave, Maplewood, NJ — Get Directions",
+        to: "https://www.google.com/maps/dir/?api=1&destination=1811+Springfield+Ave,+Maplewood,+NJ+07040",
+        hot: true,
+        external: true,
+    },
+    { Icon: FaCalendarCheck, text: "Book Your Appointment Online", to: "/booking", hot: true },
     { Icon: FaCloudUploadAlt, text: "Client Portal — Upload & Track your Documents", to: "/client-login" },
 ];
 
@@ -37,12 +42,23 @@ const TickerStaticItems = memo(function TickerStaticItems({ dup }) {
             >
                 <img src="/DPS-LOGO1.png" alt="" />
             </Link>
+        ) : entry.external ? (
+            <a
+                key={`${entry.text}-${idx}-${dup}`}
+                href={entry.to}
+                className={`dps-ticker__item${entry.hot ? " dps-ticker__item--live" : ""}`}
+            >
+                {entry.hot && <img src="/DPS-LOGO1.png" alt="" className="dps-ticker__mini-logo" />}
+                <entry.Icon aria-hidden="true" />
+                <span>{entry.text}</span>
+            </a>
         ) : (
             <Link
                 key={`${entry.text}-${idx}-${dup}`}
                 to={entry.to}
-                className="dps-ticker__item"
+                className={`dps-ticker__item${entry.hot ? " dps-ticker__item--live" : ""}`}
             >
+                {entry.hot && <img src="/DPS-LOGO1.png" alt="" className="dps-ticker__mini-logo" />}
                 <entry.Icon aria-hidden="true" />
                 <span>{entry.text}</span>
             </Link>
@@ -158,9 +174,7 @@ export default function DpsTicker() {
 
     const liveItems = [
         { dot: dotColor, dotClass: isSundayAppt ? "dps-ticker__dot--sun" : "", text: status, to: "/contact", live: true },
-        { Icon: FaCalendarCheck, text: "Book Your Appointment Online", to: "/booking", live: true },
         { Icon: FaHourglassHalf, text: deadlineText, to: "/pricing", live: true },
-        { Icon: FaAward, text: "IRS e-file Authorized", to: "/taxpayer-resources", live: true },
     ];
 
     return (
