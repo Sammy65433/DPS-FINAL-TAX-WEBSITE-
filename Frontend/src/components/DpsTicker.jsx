@@ -1,8 +1,9 @@
 import { memo, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
+    FaBriefcase,
+    FaBookOpen,
     FaCalendarCheck,
-    FaCloudUploadAlt,
     FaHourglassHalf,
     FaMapMarkerAlt,
     FaPhoneAlt,
@@ -19,7 +20,8 @@ const TICKER_ITEMS = [
         external: true,
     },
     { Icon: FaCalendarCheck, text: "Book Your Appointment Online", to: "/booking", hot: true },
-    { Icon: FaCloudUploadAlt, text: "Client Portal — Upload & Track your Documents", to: "/client-login" },
+    { Icon: FaBriefcase, text: "Explore Our Full Range of Services", to: "/services" },
+    { Icon: FaBookOpen, text: "Resources for Clients", to: "/faq" },
 ];
 
 // Repeat the DPS logo between every ticker item so the brand stays visible.
