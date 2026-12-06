@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   FaWhatsapp,
   FaGoogle,
@@ -142,6 +143,11 @@ function Footer() {
             © {new Date().getFullYear()} DPS Professional Tax Services.
             All rights reserved. <span className="footer-established">Est. 2007</span>
           </p>
+          <div className="footer-legal-links">
+            <Link to="/privacy">Privacy Policy</Link>
+            <span aria-hidden="true">·</span>
+            <Link to="/terms">Terms &amp; Conditions</Link>
+          </div>
         </div>
       </div>
     </footer>

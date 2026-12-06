@@ -62,6 +62,7 @@ const EMPTY_FORM = {
   duration_minutes: 30,
   visit_format: "",
   message: "",
+  sms_consent: false,
 };
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -515,6 +516,7 @@ function Booking() {
                   appointment_time: formData.appointment_time,
                   message: formData.message,
                   visit_format: formData.visit_format || null,
+                  sms_consent: formData.sms_consent,
                 }
               : formData
           ),
@@ -1020,6 +1022,33 @@ function Booking() {
                 value={formData.message}
                 onChange={handleChange}
               />
+            </div>
+
+            <div className="booking-sms-consent">
+              <label className="booking-sms-consent-check">
+                <input
+                  type="checkbox"
+                  name="sms_consent"
+                  checked={formData.sms_consent}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      sms_consent: e.target.checked,
+                    }))
+                  }
+                />
+                <span>
+                  I agree to receive SMS text messages from DPS Professional
+                  Tax Services about my appointments and services.
+                </span>
+              </label>
+              <p className="booking-sms-consent-fine">
+                Message frequency varies. Message &amp; data rates may apply.
+                Reply STOP to opt out, HELP for help. Consent is not a
+                condition of purchase. See our{" "}
+                <Link to="/privacy">Privacy Policy</Link> and{" "}
+                <Link to="/terms">Terms &amp; Conditions</Link>.
+              </p>
             </div>
 
             <button
