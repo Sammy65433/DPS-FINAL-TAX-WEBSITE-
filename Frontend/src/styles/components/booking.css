@@ -1049,38 +1049,42 @@
 
 .booking-sms-consent {
   margin: 0.5rem 0 1rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid rgba(20, 109, 115, 0.25);
-  border-radius: 10px;
-  background: rgba(20, 109, 115, 0.06);
+  padding: 1rem 1.1rem;
+  border: 2px solid #146d73;
+  border-radius: 12px;
+  background: #eaf4f4;
 }
 
 .booking-sms-consent-check {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
-  font-weight: 600;
-  color: #263b38;
+  gap: 0.65rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f3d3a;
   cursor: pointer;
   line-height: 1.5;
 }
 
 .booking-sms-consent-check input[type="checkbox"] {
-  margin-top: 0.2rem;
-  width: 1rem;
-  height: 1rem;
+  margin-top: 0.25rem;
+  width: 1.15rem;
+  height: 1.15rem;
   accent-color: #146d73;
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .booking-sms-consent-fine {
-  margin: 0.6rem 0 0;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: #6b7280;
+  margin: 0.7rem 0 0;
+  padding-left: 1.8rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #374151;
 }
 
 .booking-sms-consent-fine a {
-  color: #146d73;
-  font-weight: 600;
+  color: #0b6b70;
+  font-weight: 700;
+  text-decoration: underline;
 }
