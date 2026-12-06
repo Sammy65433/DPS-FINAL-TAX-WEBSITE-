@@ -111,7 +111,7 @@ function FullContact() {
               </p>
               <p>
                 <FaPhoneAlt className="full-contact-icon" aria-hidden="true" />
-                <a href="tel:+19733272340">(973) 327-2340</a>
+                <a href="tel:+19733272340">Office: (973) 327-2340</a>
               </p>
               <p>
                 <FaMobileAlt className="full-contact-icon" aria-hidden="true" />

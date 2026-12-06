@@ -41,7 +41,7 @@ function Footer() {
             <span className="footer-section-bar" aria-hidden="true"></span>
             <p>
               <FaMobileAlt className="footer-icon" aria-hidden="true" />
-              <a href="tel:+19733272340">(973) 327-2340</a>
+              <a href="tel:+19733272340">Office: (973) 327-2340</a>
             </p>
             <p>
               <FaMobileAlt className="footer-icon" aria-hidden="true" />
