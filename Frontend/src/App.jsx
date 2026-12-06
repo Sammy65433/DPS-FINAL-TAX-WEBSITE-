@@ -25,6 +25,8 @@ import ClientFeedbackPage from "./pages/ClientFeedbackPage";
 import BusinessServicesPage from "./pages/BusinessServicesPage";
 import PaymentsPage from "./pages/PaymentsPage";
 import ManageAppointment from "./pages/ManageAppointment";
+import PrivacyPage from "./pages/PrivacyPage";
+import TermsPage from "./pages/TermsPage";
 import ClientLogin from "./pages/ClientLogin";
 import ClientPortal from "./pages/ClientPortal";
 import ClientLink from "./pages/ClientLink";
@@ -94,6 +96,8 @@ function App() {
           path="/manage-appointment"
           element={<ManageAppointment />}
         />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
       </Routes>
       </ErrorBoundary>
       <DPSChatWidget />
