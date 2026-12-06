@@ -106,7 +106,7 @@ function FullContact() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  1811 Springfield Ave, Maplewood, NJ 07040
+                  Address: 1811 Springfield Ave, Maplewood, NJ 07040
                 </a>
               </p>
               <p>
@@ -123,7 +123,11 @@ function FullContact() {
               </p>
               <p>
                 <FaEnvelope className="full-contact-icon" aria-hidden="true" />
-                <a href="mailto:dpstax1@gmail.com">DpsTax1@gmail.com</a>
+                <a href="mailto:info@dpstaxpro.com">Email: Info@DPStaxpro.com</a>
+              </p>
+              <p>
+                <FaEnvelope className="full-contact-icon" aria-hidden="true" />
+                <a href="mailto:dpstax1@gmail.com">Email: DpsTax1@gmail.com</a>
               </p>
 
               <div className="full-contact-mini-map">

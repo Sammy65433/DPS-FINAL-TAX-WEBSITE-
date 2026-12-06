@@ -49,11 +49,11 @@ function Footer() {
             </p>
             <p>
               <FaEnvelope className="footer-icon" aria-hidden="true" />
-              <a href="mailto:info@dpstaxpro.com">Info@DPStaxpro.com</a>
+              <a href="mailto:info@dpstaxpro.com">Email: Info@DPStaxpro.com</a>
             </p>
             <p>
               <FaAt className="footer-icon" aria-hidden="true" />
-              <a href="mailto:dpstax1@gmail.com">DpsTax1@gmail.com</a>
+              <a href="mailto:dpstax1@gmail.com">Email: DpsTax1@gmail.com</a>
             </p>
             <p>
               <FaMapMarkerAlt className="footer-icon" aria-hidden="true" />
@@ -62,7 +62,7 @@ function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                1811 Springfield Ave, Maplewood, NJ
+                Address: 1811 Springfield Ave, Maplewood, NJ 07040
               </a>
             </p>
           </div>
