@@ -5,6 +5,7 @@ import {
   FaEnvelope,
   FaFax,
   FaMapMarkerAlt,
+  FaMobileAlt,
   FaPhoneAlt,
   FaSun,
   FaMoon,
@@ -111,6 +112,10 @@ function FullContact() {
               <p>
                 <FaPhoneAlt className="full-contact-icon" aria-hidden="true" />
                 <a href="tel:+19733272340">(973) 327-2340</a>
+              </p>
+              <p>
+                <FaMobileAlt className="full-contact-icon" aria-hidden="true" />
+                <a href="tel:+18627661725">Office Cell: (862) 766-1725</a>
               </p>
               <p>
                 <FaFax className="full-contact-icon" aria-hidden="true" />

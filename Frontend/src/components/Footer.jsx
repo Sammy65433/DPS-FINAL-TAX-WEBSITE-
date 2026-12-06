@@ -44,6 +44,10 @@ function Footer() {
               <a href="tel:+19733272340">(973) 327-2340</a>
             </p>
             <p>
+              <FaMobileAlt className="footer-icon" aria-hidden="true" />
+              <a href="tel:+18627661725">Office Cell: (862) 766-1725</a>
+            </p>
+            <p>
               <FaEnvelope className="footer-icon" aria-hidden="true" />
               <a href="mailto:info@dpstaxpro.com">Info@DPStaxpro.com</a>
             </p>
