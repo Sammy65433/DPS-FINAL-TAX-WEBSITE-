@@ -48,10 +48,6 @@ function Footer() {
               <a href="tel:+18627661725">Office Cell: (862) 766-1725</a>
             </p>
             <p>
-              <FaEnvelope className="footer-icon" aria-hidden="true" />
-              <a href="mailto:info@dpstaxpro.com">Email: Info@DPStaxpro.com</a>
-            </p>
-            <p>
               <FaAt className="footer-icon" aria-hidden="true" />
               <a href="mailto:dpstax1@gmail.com">Email: DpsTax1@gmail.com</a>
             </p>
