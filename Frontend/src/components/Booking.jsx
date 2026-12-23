@@ -15,11 +15,11 @@ import {
 
 const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
 const SERVICES = [
-  { name: "Tax Consultation", duration: 15, description: "Discuss Your Tax Questions & Next Steps.", image: "/tax-desktop.jpg" },
+  { name: "Tax Consultation", duration: 30, description: "Discuss Your Tax Questions & Next Steps.", image: "/tax-desktop.jpg" },
   { name: "Personal Tax Preparation", duration: 90, description: "Get Help Preparing an Individual Tax Return.", image: "/pricing-page-taxes-w4.jpg" },
   { name: "Business Tax Preparation", duration: 120, description: "Review and Prepare Your Business Tax Return.", image: "/pricing-page-taxes-smallbuisness.jpg" },
-  { name: "Notary Public", duration: 15, description: "Have an Eligible Document Notarized in our Office.", image: "/notary-2.jpg" },
-  { name: "Mobile Notary Public", duration: 15, description: "Arrange Notarization at an Agreed Location.", image: "/notary2.jpg" },
+  { name: "Notary Public", duration: 30, description: "Have an Eligible Document Notarized in our Office.", image: "/notary-2.jpg" },
+  { name: "Mobile Notary Public", duration: 30, description: "Arrange Notarization at an Agreed Location.", image: "/notary2.jpg" },
   { name: "S Corporation", duration: 120, description: "Get Help Preparing an S corporation Tax Return.", image: "/corp-busness1.jpg" },
   { name: "Amended Return", duration: 60, description: "Review changes needed to a previously filed return.", image: "/tax return2.jpg" },
   { name: "Partnership, LLC & Form 8825", duration: 60, description: "Discuss Partnership or LLC Filings and Form 8825.", image: "/corp-busness2.jpg" },
@@ -27,7 +27,7 @@ const SERVICES = [
   { name: "Tax Return Pickup", duration: 60, description: "Schedule a Time to Collect Your Completed Return.", image: "/tax return2.jpg" },
   { name: "Translation", duration: 30, description: "Discuss Translation Needs For Your Documents.", image: "/transla1.jpg" },
   { name: "Form Preparation Support", duration: 60, description: "Get Help Organizing Forms Using Information You Provide.", image: "/transla2.jpg" },
-  { name: "Copy & Fax", duration: 15, description: "Make Copies or Send Documents By Fax.", image: "/copy2.jpg" },
+  { name: "Copy & Fax", duration: 30, description: "Make Copies or Send Documents By Fax.", image: "/copy2.jpg" },
   { name: "Other Services", duration: 30, description: "Tell Us What You Need Help With.", image: "/trusted-com1.jpg" },
   { name: "Business Services", duration: 120, description: "Discuss Your Small-Business Service Needs.", image: "/pro2.jpg" },
 ];
