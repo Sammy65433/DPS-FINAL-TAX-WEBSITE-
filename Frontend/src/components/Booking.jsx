@@ -431,7 +431,12 @@ function Booking() {
       ...current,
       [name]: value,
       ...(name === "tax_preparer"
-        ? { appointment_time: "" }
+        ? {
+            appointment_time: "",
+            ...(value === "Pierre Polidor"
+              ? { visit_format: "in_person" }
+              : {}),
+          }
         : {}),
     }));
   }
@@ -945,7 +950,9 @@ function Booking() {
               >
                 <option value="">Choose a meeting option</option>
                 <option value="in_person">In Person</option>
-                <option value="virtual">By Video or Phone</option>
+                {formData.tax_preparer !== "Pierre Polidor" && (
+                  <option value="virtual">By Video or Phone</option>
+                )}
               </select>
             </div>
 

@@ -35,6 +35,8 @@ const SERVICES = [
     "Real Estate Consultation",
 ];
 
+const IN_PERSON_ONLY_PREPARERS = new Set(["Pierre Polidor"]);
+
 const VISIT_FORMAT_LABELS = {
     in_person: "In person",
     phone: "Over the phone",
@@ -86,7 +88,12 @@ export default function ManageAppointment() {
         setTime(nextAppointment.appointment_time);
         setPreparer(nextAppointment.tax_preparer);
         setService(nextAppointment.service);
-        setVisitFormat(nextAppointment.visit_format || "");
+        setVisitFormat(
+            IN_PERSON_ONLY_PREPARERS.has(nextAppointment.tax_preparer) &&
+                nextAppointment.visit_format !== "in_person"
+                ? "in_person"
+                : nextAppointment.visit_format || ""
+        );
         setDuration(Number(nextAppointment.duration_minutes ?? 30));
         setMonth(new Date(`${nextAppointment.appointment_date}T00:00:00`));
     }
@@ -450,8 +457,12 @@ export default function ManageAppointment() {
                                     >
                                         <option value="">Select how you’ll meet</option>
                                         <option value="in_person">In person</option>
-                                        <option value="phone">Over the phone</option>
-                                        <option value="virtual">Virtual/online</option>
+                                        {!IN_PERSON_ONLY_PREPARERS.has(preparer) && (
+                                            <>
+                                                <option value="phone">Over the phone</option>
+                                                <option value="virtual">Virtual/online</option>
+                                            </>
+                                        )}
                                     </select>
                                 </div>
 
@@ -461,7 +472,11 @@ export default function ManageAppointment() {
                                         id="new-preparer"
                                         value={preparer}
                                         onChange={(event) => {
-                                            setPreparer(event.target.value);
+                                            const next = event.target.value;
+                                            setPreparer(next);
+                                            if (IN_PERSON_ONLY_PREPARERS.has(next)) {
+                                                setVisitFormat("in_person");
+                                            }
                                             setTime("");
                                             setAvailableTimes([]);
                                         }}

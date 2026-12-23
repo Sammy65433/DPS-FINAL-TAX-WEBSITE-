@@ -3,6 +3,15 @@ export const PUBLIC_DURATIONS = [15, 30, 60, 90, 120];
 export const STAFF_DURATIONS = [10, 15, 30, 60];
 export const VISIT_FORMATS = new Set(["in_person", "phone", "virtual"]);
 
+// Public (client) bookings may only request in-person visits with these preparers.
+// Staff bookings are not restricted.
+export const IN_PERSON_ONLY_PUBLIC_PREPARERS = new Set(["Pierre Polidor"]);
+
+// Public-only weekly blackouts: preparer -> [{ day (0=Sun), startMin, endMin }]
+const PUBLIC_PREPARER_BLACKOUTS = {
+  "Severe Jacquet": [{ day: 3, start: 17 * 60, end: 21 * 60 }],
+};
+
 const EASTERN_TIME_ZONE = "America/New_York";
 const PUBLIC_BOOKING_NOTICE_MS = 0;
 
@@ -73,6 +82,59 @@ export function getTimeRange(value) {
 
   // Off-season: Mon-Sat 10 AM-6 PM.
   return { opens: 10 * 60, closes: 18 * 60 };
+}
+
+/**
+ * Staff booking hours: same as public hours, plus Sundays 11 AM-7 PM.
+ * Clients still cannot book Sundays (getTimeRange returns null for them).
+ */
+export function getStaffTimeRange(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value ?? "")) return null;
+
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null;
+  }
+
+  if (date.getDay() === 0) {
+    return { opens: 11 * 60, closes: 19 * 60 };
+  }
+
+  return getTimeRange(value);
+}
+
+/**
+ * Recurring public-booking blackout for a preparer on a given date.
+ * Returns { start, end } in minutes, or null when no blackout applies.
+ */
+export function publicBookingBlackout(preparer, date) {
+  const rules = PUBLIC_PREPARER_BLACKOUTS[preparer];
+  if (!rules || !getTimeRange(date)) return null;
+
+  const [year, month, day] = date.split("-").map(Number);
+  const dayOfWeek = new Date(year, month - 1, day).getDay();
+
+  return rules.find((rule) => rule.day === dayOfWeek) ?? null;
+}
+
+/**
+ * Remove publicly blacked-out start times ("H:MM AM/PM" labels) for a preparer.
+ */
+export function filterPublicBlackoutTimes(preparer, date, times) {
+  const blackout = publicBookingBlackout(preparer, date);
+  const list = times ?? [];
+  if (!blackout) return list;
+
+  return list.filter((time) => {
+    const start = toMinutes(time);
+    return start === null || start < blackout.start || start >= blackout.end;
+  });
 }
 
 function easternParts(instant) {

@@ -18,6 +18,7 @@ import {
 import {
     availableTimesFor,
     getPublicDuration,
+    getStaffTimeRange,
     getTimeRange,
     meetsPublicBookingNotice,
     overlaps,
@@ -216,7 +217,7 @@ export async function createStaffRealtyAppointment(req, res) {
     } = req.body;
     const duration = Number(req.body.duration_minutes ?? 30);
     const start = toMinutes(appointment_time);
-    const range = getTimeRange(appointment_date);
+    const range = getStaffTimeRange(appointment_date);
 
     if (
         !hasRequiredClientFields(req.body) ||
@@ -397,7 +398,7 @@ export async function updateRealtyAppointment(req, res) {
 
         if (ACTIVE_REALTY_STATUSES.has(updated.status)) {
             const start = toMinutes(updated.appointment_time);
-            const range = getTimeRange(updated.appointment_date);
+            const range = getStaffTimeRange(updated.appointment_date);
 
             if (
                 start === null ||

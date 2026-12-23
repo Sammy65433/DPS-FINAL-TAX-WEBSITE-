@@ -7,6 +7,10 @@ import {
   getAvailabilityService,
 } from "../services/appointmentService.js";
 import { sendAppointmentCancellationEmail, sendCustomerRescheduleEmail } from "../services/emailService.js";
+import {
+  filterPublicBlackoutTimes,
+  IN_PERSON_ONLY_PUBLIC_PREPARERS,
+} from "../utils/bookingRules.js";
 
 const INVALID_LINK = "This appointment link is invalid or expired.";
 const VISIT_FORMATS = new Set(["in_person", "phone", "virtual"]);
@@ -222,7 +226,11 @@ export async function getManagedAvailability(req, res) {
     const bookings = await loadOtherBookings(appointment, date, preparer);
 
     return res.json({
-      availableTimes: availableTimes(date, duration, bookings),
+      availableTimes: filterPublicBlackoutTimes(
+        preparer,
+        date,
+        availableTimes(date, duration, bookings)
+      ),
     });
   } catch (error) {
     console.error("Manage availability failed:", error);
@@ -264,8 +272,21 @@ export async function rescheduleManagedAppointment(req, res) {
       });
     }
 
+    if (
+      IN_PERSON_ONLY_PUBLIC_PREPARERS.has(preparer) &&
+      visit_format !== "in_person"
+    ) {
+      return res.status(400).json({
+        message: "This preparer only offers in-person appointments.",
+      });
+    }
+
     const bookings = await loadOtherBookings(appointment, date, preparer);
-    const slots = availableTimes(date, duration, bookings);
+    const slots = filterPublicBlackoutTimes(
+      preparer,
+      date,
+      availableTimes(date, duration, bookings)
+    );
 
     if (!slots.includes(time)) {
       return res.status(409).json({

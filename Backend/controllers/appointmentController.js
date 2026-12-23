@@ -21,9 +21,12 @@ import {
 } from "../services/emailService.js";
 import {
   availableTimesFor,
+  filterPublicBlackoutTimes,
   formatTime,
   getPublicDuration,
+  getStaffTimeRange,
   getTimeRange,
+  IN_PERSON_ONLY_PUBLIC_PREPARERS,
   meetsPublicBookingNotice,
   overlaps,
   REALTY_PREPARER,
@@ -65,7 +68,11 @@ export async function getAvailability(req, res) {
     const appointments = data ?? [];
 
     return res.json({
-      availableTimes: availableTimesFor(date, duration, appointments, true),
+      availableTimes: filterPublicBlackoutTimes(
+        preparer,
+        date,
+        availableTimesFor(date, duration, appointments, true)
+      ),
       bookedTimes: [
         ...new Set(appointments.map((item) => item.appointment_time)),
       ],
@@ -147,6 +154,15 @@ export async function createAppointment(req, res) {
     return res.status(400).json({ message: "Invalid visit format." });
   }
 
+  if (
+    IN_PERSON_ONLY_PUBLIC_PREPARERS.has(tax_preparer) &&
+    visit_format !== "in_person"
+  ) {
+    return res.status(400).json({
+      message: "This preparer only offers in-person appointments.",
+    });
+  }
+
   if (!meetsPublicBookingNotice(appointment_date, start)) {
     return res.status(409).json({
       message: "This time slot has already passed. Please choose a future time.",
@@ -165,11 +181,10 @@ export async function createAppointment(req, res) {
       return res.status(500).json({ message: "Could not check availability." });
     }
 
-    const allowedTimes = availableTimesFor(
+    const allowedTimes = filterPublicBlackoutTimes(
+      tax_preparer,
       appointment_date,
-      duration,
-      existing ?? [],
-      true
+      availableTimesFor(appointment_date, duration, existing ?? [], true)
     );
 
     if (!allowedTimes.includes(appointment_time)) {
@@ -338,7 +353,7 @@ export async function updateAppointment(req, res) {
 
     if (["booked", "confirmed"].includes(updated.status)) {
       const start = toMinutes(updated.appointment_time);
-      const range = getTimeRange(updated.appointment_date);
+      const range = getStaffTimeRange(updated.appointment_date);
 
       if (
         start === null ||
@@ -439,7 +454,7 @@ export async function deleteAppointment(req, res) {
 export async function getStaffAvailability(req, res) {
   const { date, preparer } = req.query;
   const duration = Number(req.query.duration_minutes);
-  const range = getTimeRange(date);
+  const range = getStaffTimeRange(date);
 
   if (!preparer || !range || !STAFF_DURATIONS.includes(duration)) {
     return res.status(400).json({
@@ -482,7 +497,7 @@ export async function createStaffAppointment(req, res) {
 
   const duration = Number(req.body.duration_minutes);
   const start = toMinutes(appointment_time);
-  const range = getTimeRange(appointment_date);
+  const range = getStaffTimeRange(appointment_date);
 
   if (
     !first_name ||
@@ -579,7 +594,7 @@ export async function createBlockedAppointment(req, res) {
 
   const duration = Number(duration_minutes ?? 30);
   const start = toMinutes(appointment_time);
-  const range = getTimeRange(appointment_date);
+  const range = getStaffTimeRange(appointment_date);
 
   if (
     !tax_preparer ||
