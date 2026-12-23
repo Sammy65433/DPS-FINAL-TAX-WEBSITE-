@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useSearchParams } from "react-router-dom";
 import Layout from "../components/Layout";
+import BirthdayField from "../components/BirthdayField";
 
 import { getCustomerSession, setCustomerToken } from "../lib/customerAuth";
 
@@ -33,6 +34,8 @@ export default function ClientSignup() {
   const [lastName, setLastName] = useState("");
   const [phone, setPhone] = useState("");
   const [birthday, setBirthday] = useState("");
+  const [idType, setIdType] = useState("");
+  const [idNumber, setIdNumber] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
@@ -74,6 +77,8 @@ export default function ClientSignup() {
           lastName: lastName.trim(),
           phone: phone.trim(),
           birthday: birthday || null,
+          idType: idType || null,
+          idNumber: idNumber.trim() || null,
         }),
       });
 
@@ -155,11 +160,32 @@ export default function ClientSignup() {
               />
 
               <label htmlFor="signup-birthday">Date of Birth (optional)</label>
-              <input
-                id="signup-birthday"
-                type="date"
+              <BirthdayField
+                pickerId="signup-birthday"
+                manualId="signup-birthday-manual"
                 value={birthday}
-                onChange={(event) => setBirthday(event.target.value)}
+                onChange={setBirthday}
+              />
+
+              <label htmlFor="signup-id-type">ID Type (optional)</label>
+              <select
+                id="signup-id-type"
+                value={idType}
+                onChange={(event) => setIdType(event.target.value)}
+              >
+                <option value="">None</option>
+                <option value="passport">Passport</option>
+                <option value="drivers_license">Driver License</option>
+                <option value="state_id">State Identification</option>
+              </select>
+
+              <label htmlFor="signup-id-number">ID Number (optional)</label>
+              <input
+                id="signup-id-number"
+                type="text"
+                autoComplete="off"
+                value={idNumber}
+                onChange={(event) => setIdNumber(event.target.value)}
               />
 
               <label htmlFor="signup-email">Email</label>

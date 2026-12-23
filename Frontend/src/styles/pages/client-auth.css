@@ -58,6 +58,19 @@
   min-width: 0;
 }
 
+.client-auth-card select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.8rem;
+  border: 1px solid #b8c8c4;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2937;
+  font: inherit;
+}
+
 .client-auth-card button,
 .client-portal-actions a {
   display: inline-flex;
@@ -251,8 +264,29 @@
   align-items: center;
 }
 
-.client-birthday-row input {
+.client-birthday-row input,
+.client-birthday-row select {
   flex: 1;
+  min-width: 0;
+}
+
+.client-birthday-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.client-birthday-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #fecaca;
+}
+
+.client-portal-field-label {
+  margin: 0.75rem 0 0.35rem;
+  color: #e7c7ff;
+  font-family: "Poppins", "Open Sans", Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .client-portal-birthday-status {

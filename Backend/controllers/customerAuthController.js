@@ -35,6 +35,16 @@ export async function registerCustomer(req, res) {
     const lastName = String(req.body?.lastName ?? "").trim();
     const phone = String(req.body?.phone ?? "").trim();
     const birthdayRaw = String(req.body?.birthday ?? "").trim();
+    const idType = String(req.body?.idType ?? "").trim();
+    const idNumber = String(req.body?.idNumber ?? "").trim().slice(0, 64);
+
+    const VALID_ID_TYPES = new Set(["passport", "drivers_license", "state_id"]);
+    if (idType && !VALID_ID_TYPES.has(idType)) {
+        return res.status(400).json({ error: "Invalid ID type." });
+    }
+    if (idNumber && !idType) {
+        return res.status(400).json({ error: "Select an ID type for the ID number." });
+    }
 
     if (birthdayRaw && !/^\d{4}-\d{2}-\d{2}$/.test(birthdayRaw)) {
         return res.status(400).json({ error: "Birthday must be YYYY-MM-DD." });
@@ -75,6 +85,8 @@ export async function registerCustomer(req, res) {
             lastName,
             phone,
             birthday: birthdayRaw || null,
+            idType: idType || null,
+            idNumber: idNumber || null,
             confirmTokenHash,
             confirmTokenExpiresAt,
         });
@@ -101,6 +113,8 @@ export async function registerCustomer(req, res) {
                         lastName,
                         phone,
                         birthday: birthdayRaw || null,
+                        idType: idType || null,
+                        idNumber: idNumber || null,
                         customerId: customer.id,
                     }),
                     signal: AbortSignal.timeout(10000),

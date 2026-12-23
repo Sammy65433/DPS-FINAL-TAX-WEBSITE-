@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import { clearCustomerToken, getCustomerToken } from "../lib/customerAuth";
 import CustomerDocuments from "../components/CustomerDocuments";
+import BirthdayField from "../components/BirthdayField";
 import { FaShieldAlt, FaUserCheck } from "react-icons/fa";
 
 const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
@@ -13,6 +14,8 @@ export default function ClientPortal() {
     const [status, setStatus] = useState("Checking your account...");
     const [signingOut, setSigningOut] = useState(false);
     const [birthdayDraft, setBirthdayDraft] = useState("");
+    const [idTypeDraft, setIdTypeDraft] = useState("");
+    const [idNumberDraft, setIdNumberDraft] = useState("");
     const [savingBirthday, setSavingBirthday] = useState(false);
     const [birthdayMessage, setBirthdayMessage] = useState("");
 
@@ -46,6 +49,8 @@ export default function ClientPortal() {
                 if (active) {
                     setCustomer(data.customer);
                     setBirthdayDraft(data.customer?.birthday ? String(data.customer.birthday).slice(0, 10) : "");
+                    setIdTypeDraft(data.customer?.idType || "");
+                    setIdNumberDraft(data.customer?.idNumber || "");
                     setStatus("");
                 }
             } catch (error) {
@@ -77,14 +82,18 @@ export default function ClientPortal() {
                     "Content-Type": "application/json",
                     Authorization: `Bearer ${token}`,
                 },
-                body: JSON.stringify({ birthday: birthdayDraft || null }),
+                body: JSON.stringify({
+                    birthday: birthdayDraft,
+                    idType: idTypeDraft || "",
+                    idNumber: idNumberDraft.trim(),
+                }),
             });
             const data = await response.json().catch(() => ({}));
-            if (!response.ok) throw new Error(data.error || "Could not save birthday.");
+            if (!response.ok) throw new Error(data.error || "Could not save your details.");
             setCustomer(data.customer);
-            setBirthdayMessage("Birthday saved.");
+            setBirthdayMessage("Details saved.");
         } catch (error) {
-            setBirthdayMessage(error.message || "Could not save birthday.");
+            setBirthdayMessage(error.message || "Could not save your details.");
         } finally {
             setSavingBirthday(false);
         }
@@ -106,14 +115,38 @@ export default function ClientPortal() {
                                 <span>Signed in as <strong>{customer.email}</strong>.</span>
                             </p>
                             <div className="client-portal-birthday">
-                                <label htmlFor="client-birthday">Your birthday (optional)</label>
+                                <label htmlFor="client-birthday">Your details (optional)</label>
+                                <p className="client-portal-field-label">Date of birth</p>
+                                <BirthdayField
+                                    pickerId="client-birthday"
+                                    manualId="client-birthday-manual"
+                                    value={birthdayDraft}
+                                    onChange={setBirthdayDraft}
+                                />
+                                <p className="client-portal-field-label">ID on file</p>
                                 <div className="client-birthday-row">
+                                    <select
+                                        id="client-id-type"
+                                        aria-label="ID type"
+                                        value={idTypeDraft}
+                                        onChange={(event) => setIdTypeDraft(event.target.value)}
+                                    >
+                                        <option value="">None</option>
+                                        <option value="passport">Passport</option>
+                                        <option value="drivers_license">Driver License</option>
+                                        <option value="state_id">State Identification</option>
+                                    </select>
                                     <input
-                                        id="client-birthday"
-                                        type="date"
-                                        value={birthdayDraft}
-                                        onChange={(event) => setBirthdayDraft(event.target.value)}
+                                        id="client-id-number"
+                                        type="text"
+                                        autoComplete="off"
+                                        placeholder="ID number"
+                                        aria-label="ID number"
+                                        value={idNumberDraft}
+                                        onChange={(event) => setIdNumberDraft(event.target.value)}
                                     />
+                                </div>
+                                <div className="client-birthday-row">
                                     <button
                                         type="button"
                                         onClick={handleSaveBirthday}

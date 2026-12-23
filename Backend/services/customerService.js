@@ -48,6 +48,8 @@ export async function createCustomerService(fields) {
         lastName: String(fields.lastName ?? "").trim(),
         phone: String(fields.phone ?? "").trim(),
         birthday: fields.birthday ? new Date(fields.birthday).toISOString() : null,
+        idType: fields.idType ? String(fields.idType).trim() : null,
+        idNumber: fields.idNumber ? String(fields.idNumber).trim() : null,
         emailConfirmed: false,
         confirmTokenHash: fields.confirmTokenHash ?? null,
         confirmTokenExpiresAt: fields.confirmTokenExpiresAt ?? null,
